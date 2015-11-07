@@ -20,7 +20,7 @@ The main window consist of five major components such as:
 
 To start creating transformation rules, select the **Add** button at the transformation rule edit panel. An editor dialog will pop up where you can type the transformation expression.
 
-![](http://i.imgur.com/YQUpR2W.png)
+<img src="http://i.imgur.com/YQUpR2W.png" width="420">
 
 See at the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) for more details about transformation expressions.
 
@@ -28,6 +28,6 @@ See at the [MappingMaster wiki](https://github.com/protegeproject/mapping-master
 
 Once you are satisfied with all your transformation rules, continue by selecting the **Generate Axioms** button at the bottom window. Cellfie will automatically create the OWL axioms and show you the preview.
 
-![](http://i.imgur.com/MEsh6Lv.png)
+<img src="http://i.imgur.com/MEsh6Lv.png" width="500">
 
 You have two import options for these new axioms, which are, import them to a new ontology or import them to the current open ontology.
