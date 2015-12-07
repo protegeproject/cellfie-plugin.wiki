@@ -2,11 +2,11 @@
 
 To start working with Cellfie, first load your working ontology in Protégé and find the plugin in menu selection **Tools > Create axioms from Excel workbook...**
 
-![](http://i.imgur.com/3HE7UGR.png)
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/README/cellfie-menu-item.png)
 
 An **Open File** window dialog will appear that request the Excel file input. After you select the file, the Cellfie window will appear showing the Excel worksheet table.
 
-![](http://i.imgur.com/pWH7ywi.png)
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/README/cellfie-main-window.png)
 
 The main window consist of five major components such as:
 
@@ -20,7 +20,7 @@ The main window consist of five major components such as:
 
 To start creating transformation rules, select the **Add** button at the transformation rule edit panel. An editor dialog will pop up where you can type the transformation expression.
 
-<img src="http://i.imgur.com/YQUpR2W.png" width="420">
+<img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/README/cellfie-transformation-window.png" width="420"/>
 
 See at the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) for more details about transformation expressions.
 
@@ -28,6 +28,6 @@ See at the [MappingMaster wiki](https://github.com/protegeproject/mapping-master
 
 Once you are satisfied with all your transformation rules, continue by selecting the **Generate Axioms** button at the bottom window. Cellfie will automatically create the OWL axioms and show you the preview.
 
-<img src="http://i.imgur.com/MEsh6Lv.png" width="500">
+<img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/README/cellfie-generated-axioms.png" width="500">
 
 You have two import options for these new axioms, which are, import them to a new ontology or import them to the current open ontology.
