@@ -22,7 +22,7 @@ To start creating transformation rules, select the **Add** button at the transfo
 
 <img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/README/cellfie-transformation-window.png" width="420"/>
 
-See at the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) for more details about transformation expressions.
+See at the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) for more details about the transformation expressions.
 
 ## Importing New Axioms
 
