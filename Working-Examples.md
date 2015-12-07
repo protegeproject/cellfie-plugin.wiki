@@ -6,7 +6,7 @@ Cellfie uses a popup window **Transformation Rule Editor** to help users build t
 
 ### Create SubClassOf axiom
 The Excel spreadsheet contains names of grocery items that we would like to model as the children of the existing **Grocery Item** class. Add these values to create the transformation rule in the rule editor:
-* Sheet name: `2 - Product to Food Stuff`
+* Sheet name: `1 - Grocery Items`
 * Start column: `A`
 * End column: `A`
 * Start row: `2`
@@ -18,7 +18,8 @@ Class: @A*
 ```
 
 ## Create AnnotationAssertion axiom
-* Sheet name: `2 - Product to Food Stuff`
+For each new Grocery Item sub-class, we would like to put a label to tell its name as an annotation.
+* Sheet name: `1 - Grocery Items`
 * Start column: `A`
 * End column: `A`
 * Start row: `2`
@@ -31,16 +32,38 @@ Class: @A*
 
 > **Note**: Currently Cellfie failed to recognize _rdfs:label_ annotation as reported as [BUG-38](https://github.com/protegeproject/cellfie-plugin/issues/38)
 
-## Create DataMaxCardinality axiom
-
-## Create DataMinCardinality axiom
-
 ## Create DataExactCardinality axiom
+* Sheet name: `1 - Grocery Items`
+* Start column: `A`
+* End column: `A`
+* Start row: `2`
+* End row: `14`
+* Rule:
+```
+Class: @A*
+   EquivalentTo: hasBrand EXACTLY 1
+```
 
 ## Create IndividualDeclaration axiom
+* Sheet name: `1 - Grocery Items`
+* Start column: `A`
+* End column: `A`
+* Start row: `2`
+* End row: `14`
+* Rule:
+```
+Individual: @B*
+    Types: GroceryItem
+```
 
 ## Create DataPropertyAssertion axiom
-
-## Create SameIndividuals axiom
-
-## Create DifferentIndividuals axiom
+* Sheet name: `1 - Grocery Items`
+* Start column: `A`
+* End column: `A`
+* Start row: `2`
+* End row: `14`
+* Rule:
+```
+Individual: @B*
+    Facts: hasProductName @B*, hasBrand @C*, hasDescription @Y*
+```
