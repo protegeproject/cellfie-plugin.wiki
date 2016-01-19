@@ -14,7 +14,7 @@ The Excel spreadsheet contains names of grocery items that we would like to mode
 * Rule:
 ```
 Class: @A*
-   SubClassOf: Grocery Item
+   SubClassOf: GroceryItem
 ```
 
 ### Create AnnotationAssertion axiom
