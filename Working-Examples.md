@@ -35,9 +35,9 @@ Class: @A*
 ```
 and select **OK** to save it.
 
-> **Important Note**: when we explicitly mentioned an entity name (i.e., class, property or individual) in the transformation rule, that entity must already be presented in the ontology.
+> **Important Note**: when an entity name (i.e., class, property or individual) is explicitly mentioned in the transformation rule, that entity must already be presented in the ontology. In this case, the class name `GroceryItem` is already in our Grocery ontology.
 
-Repeat the same steps to create the other sub-class declaration axiom.
+Repeat the same steps to create the other sub-class declaration axiom. **Hint**: The target column is B and the sub-class name is `FoodStuff`
 
 ## STEP 3 - Creating Annotation Assertion Axiom
 
@@ -57,4 +57,68 @@ Class: @A*
 ```
 By default, every property assertion axiom will be assumed to have a literal value. In order to tell Cellfie that the actual value is an IRI (rather than a literal) we need to append the `mm:IRI` directive.
 
- 
+Additionally use the `xml:lang` directive if you want to add the language information in the comment property.
+```
+Class: @A*
+   SubClassOf: GroceryItem
+   Annotations: rdfs:comment @C*(xml:lang="en"),
+                foaf:depiction @D*(mm:IRI)
+```
+
+## STEP 4 - Creating Some Value Restriction Axiom
+
+We are now moving to **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalogue. Do the adding new transformation rule and insert these parameters as follows:
+* Sheet name: `Food Ingredient`
+* Start column: `A`
+* End column: `B`
+* Start row: `2`
+* End row: `+` 
+* Rule:
+```
+Class: @A*
+   SubClassOf: containsFoodStuff some @B*
+```
+
+## STEP 5 - Creating Individual Assertion Axiom
+
+We are going to use the **Nutritional Info** sheet to create some individuals.
+
+* Sheet name: `Nutritional Info`
+* Start column: `A`
+* End column: `+`
+* Start row: `2`
+* End row: `+` 
+```
+Individual: @A*(mm:uuidEncode)
+   Facts: hasTotalFat @B*,
+          hasSaturatedFat @C*,
+          hasSodium @F*,
+          hasSugar @I*
+```
+We have two options to generate each individual name: `mm:uuidEncode` or `mm:hashEncode`. The difference between both is the prior option will use the cell value to generate the name, rather than auto-generate as in UUID.
+
+## STEP 6 - Assigning Datatypes
+
+Notice that if you select **Generate Axioms** now, all the values for the individual properties are in string (remember, by default Cellfie assumes property assertions always have string literal value). In order to change the datatype use the datatype directives. The MappingMaster specification supports 13 standard datatypes:
+* `xsd:string` (by default)
+* `xsd:boolean`
+* `xsd:double`
+* `xsd:float`
+* `xsd:long`
+* `xsd:integer`
+* `xsd:short`
+* `xsd:byte`
+* `xsd:decimal`
+* `xsd:dateTime`
+* `xsd:date`
+* `xsd:time`
+* `rdf:PlainLiteral` (automatically assumed if you use `xml:lang` directive)
+
+We can revise our initial rule to use the proper datatypes following the nutritional facts in our spreadsheet, such as:
+```
+Individual: @A*(mm:uuidEncode)
+   Facts: hasTotalFat @B*(xsd:decimal),
+          hasSaturatedFat @C*(xsd:decimal),
+          hasSodium @F*(xsd:integer),
+          hasSugar @I*(xsd:integer)
+```
