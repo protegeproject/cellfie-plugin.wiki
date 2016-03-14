@@ -15,89 +15,46 @@ To open Cellfie, select **Tools > Create axioms from Excel workbook...**
 
 Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true) in the **Open Excel Workbook** dialog and select **Open**. The Cellfie dialog window will immediately appear that will open up the given spreadsheet file. Feel free to browse the example sheets.
 
-## STEP 2 - Creating Class Declaration Axiom
+## STEP 2 - Creating Sub-Class Declaration Axiom
 
-The main task to work with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple class declaration axiom from **Grocery Items** sheet. In particular we are interested to say "All rows in column A is subclass of `GroceryItem`, and column B is subclass of `FoodStuff`.
+The main task to work with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple sub-class declaration axiom from **Grocery Items** sheet. In particular we are interested to say "All rows in column A is subclass of `GroceryItem`, and column B is subclass of `FoodStuff`.
 
 ![Grocery Items sheet](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-items-sheet.png)
 
-To make the "transformation" formula as above, select the **Add** button and insert these parameters:
-* Sheet name: Grocery Item
-* Start column: A
-* End column: A
-* Start row: 2
-* End row: +
+To make the "transformation" formula as above, select the **Add** button and insert these parameters below:
+* Sheet name: `Grocery Item`
+* Start column: `A`
+* End column: `A`
+* Start row: `2`
+* End row: `+`
 
-The parameters above set a selection range in the target sheet from A2 until A14. Continue to the text field by typing:
+The parameters above set a selection range in the target sheet from A2 to A14. Continue to the text field by typing:
 ```
 Class: @A*
    SubClassOf: GroceryItem
 ```
 and select **OK** to save it.
 
-### Create SubClassOf axiom
-The Excel spreadsheet contains names of grocery items that we would like to model as the children of the existing **Grocery Item** class. Add these values to create the transformation rule in the rule editor:
-* Sheet name: `1 - Grocery Items`
+> **Important Note**: when we explicitly mentioned an entity name (i.e., class, property or individual) in the transformation rule, that entity must already be presented in the ontology.
+
+Repeat the same steps to create the other sub-class declaration axiom.
+
+## STEP 3 - Creating Annotation Assertion Axiom
+
+We are going to modify the existing rule to add this assertion axiom. Double-click on the "Class: @A* SubClassOf: GroceryItem" rule to open the edit dialog. Modify the parameters to include the last column such that we are now selecting from A2 to D14.
+* Sheet name: `Grocery Item`
 * Start column: `A`
-* End column: `A`
+* End column: `+`
 * Start row: `2`
-* End row: `14`
-* Rule:
+* End row: `+` 
+
+Append the existing rule by typing a new rule as follows:
 ```
 Class: @A*
    SubClassOf: GroceryItem
+   Annotations: rdfs:comment @C*,
+                foaf:depiction @D*(mm:IRI)
 ```
+By default, every property assertion axiom will be assumed to have a literal value. In order to tell Cellfie that the actual value is an IRI (rather than a literal) we need to append the `mm:IRI` directive.
 
-### Create AnnotationAssertion axiom
-For each new GroceryItem sub-class, we would like to put a label to tell its name as an annotation.
-* Sheet name: `1 - Grocery Items`
-* Start column: `A`
-* End column: `A`
-* Start row: `2`
-* End row: `14`
-* Rule:
-```
-Class: @A*
-   Annotations: skos:altLabel @A*
-```
-
-> **Note**: Currently Cellfie failed to recognize _rdfs:label_ annotation as reported as [BUG-38](https://github.com/protegeproject/cellfie-plugin/issues/38)
-
-### Create DataExactCardinality axiom
-We would like to specify that for GroceryItem can only have 1 brand name.
-* Sheet name: `1 - Grocery Items`
-* Start column: `A`
-* End column: `A`
-* Start row: `2`
-* End row: `14`
-* Rule:
-```
-Class: @A*
-   EquivalentTo: hasBrand EXACTLY 1
-```
-
-### Create IndividualDeclaration axiom
-Instead of modeling each grocery item as a class, we would like to have it as a fact/individual with type GroceryItem.
-* Sheet name: `1 - Grocery Items`
-* Start column: `A`
-* End column: `A`
-* Start row: `2`
-* End row: `14`
-* Rule:
-```
-Individual: @B*
-    Types: GroceryItem
-```
-
-### Create DataPropertyAssertion axiom
-For each grocery item we would like to add the property values, i.e., its name, brand and description.
-* Sheet name: `1 - Grocery Items`
-* Start column: `A`
-* End column: `A`
-* Start row: `2`
-* End row: `14`
-* Rule:
-```
-Individual: @B*
-    Facts: hasProductName @B*, hasBrand @C*, hasDescription @Y*
-```
+ 
