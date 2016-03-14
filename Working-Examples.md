@@ -92,7 +92,6 @@ We are going to use the **Nutritional Info** sheet to create some individuals.
 Individual: @A*(mm:uuidEncode)
    Facts: hasTotalFat @B*,
           hasSaturatedFat @C*,
-          hasSodium @F*,
           hasSugar @I*
 ```
 We have two options to generate each individual name: `mm:uuidEncode` or `mm:hashEncode`. The difference between both is the prior option will use the cell value to generate the name, rather than auto-generate as in UUID.
@@ -119,6 +118,26 @@ We can revise our initial rule to use the proper datatypes following the nutriti
 Individual: @A*(mm:uuidEncode)
    Facts: hasTotalFat @B*(xsd:decimal),
           hasSaturatedFat @C*(xsd:decimal),
-          hasSodium @F*(xsd:integer),
           hasSugar @I*(xsd:integer)
+```
+
+## STEP 7 - Using Functions
+
+It is possible to improve our numeric presentation by using the `mm:decimalFormat` function. This function allows you to create a custom pattern for leading zero and thousands separator, e.g., "###,###.00"
+
+```
+Individual: @A*(mm:uuidEncode)
+   Facts: hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
+          hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
+          hasSugar @I*(xsd:integer)
+```
+
+Use the `mm:capturing` function to extract a particular text segment from the sheet cells. The function takes a regular expression (regex) to extract the text.
+
+```
+Individual: @A*(mm:uuidEncode)
+   Facts: hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
+          hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
+          hasSugar @I*(xsd:integer),
+          hasSodium @F*(xsd:integer mm:capturing("([0-9]+)"))
 ```
