@@ -1,8 +1,39 @@
-This page gives you a tutorial using some working examples that you can experiment yourself with your Cellfie installation. Please download these resource files [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) and [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true) before starting the tutorial.
+This wiki page will give you a walkthrough for users who are new to Cellfie plugin. We are going to provide you a step-by-step tutorial that you can follow each step and at the end you are going to develop a Grocery ontology from an Excel spreadsheet.
 
-Cellfie uses a popup window **Transformation Rule Editor** to help users build the transformation rule. Select the **Add** button in the Transformation Rules panel to get into this window.
+In this short tutorial you will:
+* learn how to work with Cellfie UI,
+* understand some basic yet useful MappingMaster syntax and functions,
+* import information and data from spreadsheet to an OWL ontology.
 
-<img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/cellfie-rule-editor.png" width="420"/>
+The estimate completion time: **15-25 minutes**.
+
+## STEP 1 - Starting Cellfie
+
+To start the tutorial, you need first to download and open [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) in Protégé. This will become our initial ontology that will provide the frame of our grocery information. Feel free to browse the class and property hierarchy tree.
+
+To open Cellfie, select **Tools > Create axioms from Excel workbook...**
+
+Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true) in the **Open Excel Workbook** dialog and select **Open**. The Cellfie dialog window will immediately appear that will open up the given spreadsheet file. Feel free to browse the example sheets.
+
+## STEP 2 - Creating Class Declaration Axiom
+
+The main task to work with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple class declaration axiom from **Grocery Items** sheet. In particular we are interested to say "All rows in column A is subclass of `GroceryItem`, and column B is subclass of `FoodStuff`.
+
+![Grocery Items sheet](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-items-sheet.png)
+
+To make the "transformation" formula as above, select the **Add** button and insert these parameters:
+* Sheet name: Grocery Item
+* Start column: A
+* End column: A
+* Start row: 2
+* End row: +
+
+The parameters above set a selection range in the target sheet from A2 until A14. Continue to the text field by typing:
+```
+Class: @A*
+   SubClassOf: GroceryItem
+```
+and select **OK** to save it.
 
 ### Create SubClassOf axiom
 The Excel spreadsheet contains names of grocery items that we would like to model as the children of the existing **Grocery Item** class. Add these values to create the transformation rule in the rule editor:
