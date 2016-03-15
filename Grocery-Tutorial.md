@@ -147,8 +147,8 @@ Individual: @A*(mm:uuidEncode)
 ## STEP 8 - Import Axioms to Ontology
 
 When you are done with writing the transformation rules, you can test your formulas by selecting the **Generate Axioms** button and preview the results. When you are ready to import to the ontology, you can select one of these two options:
-* **Add to current ontology** - Cellfie will insert all the generated axioms to the target ontology
-* **Add to a new ontology** - Cellfie will create a new ontology and insert all the generated axioms there. The target ontology will become an imported ontology.
+* **Add to current ontology** - Cellfie will insert all the generated axioms to the current active ontology
+* **Add to a new ontology** - Cellfie will create a new ontology and insert all the generated axioms there. The active ontology will become an imported ontology which is automatically embedded in the new ontology.
 
 For this exercise, select **Add to current ontology** and see the new axioms in the Grocery ontology.
 
