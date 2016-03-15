@@ -96,11 +96,13 @@ Individual: @A*(mm:uuidEncode)
           hasSaturatedFat @C*,
           hasSugar @I*
 ```
-We have two options to generate each individual name: `mm:uuidEncode` or `mm:hashEncode`. The difference between both is the prior option will use the cell value to generate the name, rather than auto-generate as in UUID.
+Creating names for individuals can be a tricky work especially when the spreadsheet doesn't provide these names. Cellfie has two options to generate each individual name automatically: `mm:uuidEncode` or `mm:hashEncode`. The difference between both is that the prior option will use any input cell value to generate the name rather than to auto-generate it as in UUID.
+
+Feel free to experiment on these two options by selecting **Generate Axioms** and scroll the preview window to see the output names.
 
 ## STEP 6 - Assigning Datatypes
 
-Notice that if you select **Generate Axioms** now, all the values for the individual properties are in string (remember, by default Cellfie assumes property assertions always have string literal value). In order to change the datatype use the datatype directives. The MappingMaster specification supports 13 standard datatypes:
+Notice that if you select **Generate Axioms** again, all the values for the individual properties are in string datatype (remember, by default Cellfie assumes property assertions always be a string literal value). In order to change the type you can use the datatype directives. Cellfie supports 13 standard datatypes to accommodate your needs:
 * `xsd:string` (by default)
 * `xsd:boolean`
 * `xsd:double`
