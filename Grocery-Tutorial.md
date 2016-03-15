@@ -3,7 +3,7 @@ This page will give you a walkthrough for those who are new to Cellfie plugin. W
 In this short tutorial you will:
 * learn how to work with Cellfie UI,
 * understand some basic yet useful MappingMaster syntax and functions,
-* import information and data from spreadsheet to an OWL ontology.
+* import information and data from a spreadsheet to an OWL ontology.
 
 The estimated completion time: **15-25 minutes**.
 
