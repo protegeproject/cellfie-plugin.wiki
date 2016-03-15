@@ -1,4 +1,4 @@
-This wiki page will give you a walkthrough for users who are new to Cellfie plugin. We are going to provide you a step-by-step tutorial that you can follow each step and at the end you are going to develop a Grocery ontology from an Excel spreadsheet.
+This page will give you a walkthrough for those who are new to Cellfie plugin. We are going to provide you a step-by-step tutorial that you can follow the each step and at the end you are going to develop a Grocery ontology from an Excel spreadsheet.
 
 In this short tutorial you will:
 * learn how to work with Cellfie UI,
