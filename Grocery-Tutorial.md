@@ -19,7 +19,7 @@ Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wik
 
 ## STEP 2 - Creating Sub-Class Declaration Axiom
 
-The main task to work with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple sub-class declaration axiom from **Grocery Items** sheet. In particular we are interested to say "All rows in column A is subclass of `GroceryItem`, and column B is subclass of `FoodStuff`.
+The main task working with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple sub-class declaration axiom from **Grocery Items** sheet. In particular we are interested to say "All rows in column A is subclass of `GroceryItem`, and column B is subclass of `FoodStuff`.
 
 ![Grocery Items sheet](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-items-sheet.png)
 
