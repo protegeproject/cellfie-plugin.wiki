@@ -50,7 +50,7 @@ We are going to modify the existing rule to add this assertion axiom. Double-cli
 * Start row: `2`
 * End row: `+` 
 
-Append the existing rule by typing a new rule as follows:
+Append the existing rule by typing the annotation assertions as follows:
 ```
 Class: @A*
    SubClassOf: GroceryItem
