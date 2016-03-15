@@ -81,9 +81,9 @@ Class: @A*
    SubClassOf: containsFoodStuff some @B*
 ```
 
-## STEP 5 - Creating Individual Assertion Axiom
+## STEP 5 - Creating Individual Declaration Axiom
 
-We are going to use the **Nutritional Info** sheet to create some individuals.
+We are going to use the **Nutritional Info** sheet to create some individuals that belong to `NutritionalInformation` class.
 
 * Sheet name: `Nutritional Info`
 * Start column: `A`
@@ -91,16 +91,33 @@ We are going to use the **Nutritional Info** sheet to create some individuals.
 * Start row: `2`
 * End row: `+` 
 ```
-Individual: @A*(mm:uuidEncode)
-   Facts: hasTotalFat @B*,
-          hasSaturatedFat @C*,
-          hasSugar @I*
+Individual: @A*(mm:hashEncode)
+   Types: NutritionalInformation
 ```
-Creating names for individuals can be a tricky work especially when the spreadsheet doesn't provide these names. Cellfie has two options to generate each individual name automatically: `mm:uuidEncode` or `mm:hashEncode`. The difference between both is that the prior option will use any input cell value to generate the name rather than to auto-generate it as in UUID.
+
+Creating names for individuals can be a tricky work especially when the spreadsheet doesn't provide these names. Cellfie has two options to generate each individual name automatically: `mm:hashEncode` or `mm:uuidEncode`. The difference between both is that the first option will use the input cell value to generate the name rather than to auto-generate it as in UUID encoding option.
 
 Feel free to experiment on these two options by selecting **Generate Axioms** and scroll the preview window to see the output names.
 
-## STEP 6 - Assigning Datatypes
+## STEP 6 - Creating Individual Assertion Axiom
+
+Now we would like to include some properties and the values into our individuals.
+
+* Sheet name: `Nutritional Info`
+* Start column: `A`
+* End column: `+`
+* Start row: `2`
+* End row: `+` 
+```
+Individual: @A*(mm:hashEncode)
+   Facts: productName @A*,
+          hasTotalFat @B*,
+          hasSaturatedFat @C*,
+          hasSugar @I*
+```
+The example above includes 4 data properties with the corresponding value locations in the spreadsheeet.
+
+## STEP 7 - Assigning Datatypes
 
 Notice that if you select **Generate Axioms** again, all the values for the individual properties are in string datatype (remember, by default Cellfie assumes property assertions always be a string literal value). In order to change the type you can use the datatype directives. Cellfie supports 13 standard datatypes to accommodate your needs:
 * `xsd:string` (by default)
@@ -125,7 +142,7 @@ Individual: @A*(mm:uuidEncode)
           hasSugar @I*(xsd:integer)
 ```
 
-## STEP 7 - Using Functions
+## STEP 8 - Using Functions
 
 It is possible to improve our numeric presentation by using the `mm:decimalFormat` function. This function allows you to create a custom pattern for leading zero and thousands separator, e.g., "###,###.00"
 
@@ -146,7 +163,7 @@ Individual: @A*(mm:uuidEncode)
           hasSodium @F*(xsd:integer mm:capturing("([0-9]+)"))
 ```
 
-## STEP 8 - Import Axioms to Ontology
+## STEP 9 - Import Axioms to Ontology
 
 When you are done with writing the transformation rules, you can test your formulas by selecting the **Generate Axioms** button and preview the results. When you are ready to import to the ontology, you can select one of these two options:
 * **Add to current ontology** - Cellfie will insert all the generated axioms to the current active ontology
