@@ -6,4 +6,3 @@ Welcome to the cellfie-plugin wiki!
 2. [[User's Guide|User's-Guide]]
 3. [[Grocery Tutorial|Working-Examples]]
 4. [[Troubleshooting|Troubleshooting]]
-5. [[Release Notes|Release-Notes]]
