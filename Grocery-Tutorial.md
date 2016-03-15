@@ -15,7 +15,7 @@ To open Cellfie, select **Tools > Create axioms from Excel workbook...**
 
 Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true) in the **Open Excel Workbook** dialog and select **Open**. The Cellfie dialog window will immediately appear that will open up the given spreadsheet file. Feel free to browse the example sheets.
 
-> **Troubleshooting** Please make sure the base prefix in the Grocery ontology is `http://protege.stanford.edu/ontologies/grocery-ontology/`. We encounter a strange bug where Protégé keeps saving the end character is using hash #.
+> **Troubleshooting** Please make sure the base prefix in the Grocery ontology is `http://protege.stanford.edu/ontologies/grocery-ontology/`. We encounter a strange bug where Protégé keeps saving the end character with hash # symbol.
 
 ## STEP 2 - Creating Sub-Class Declaration Axiom
 
