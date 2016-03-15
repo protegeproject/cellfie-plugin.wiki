@@ -9,7 +9,7 @@ The estimated completion time: **15-25 minutes**.
 
 ## STEP 1 - Starting Cellfie
 
-To start the tutorial, you need first to download and open [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) in Protégé. This will become our initial ontology that will provide the frame of our grocery information. Feel free to browse the class and property hierarchy tree.
+To start the tutorial, you need first to download and open [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) in Protégé. This will become our initial ontology that will provide the frame about our grocery information. Feel free to browse the class and property hierarchy tree before continuing.
 
 To open Cellfie, select **Tools > Create axioms from Excel workbook...**
 
