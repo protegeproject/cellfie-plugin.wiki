@@ -37,7 +37,7 @@ Class: @A*
 ```
 and select **OK** to save it.
 
-> **Important Note**: when an entity name (i.e., class, property or individual) is explicitly mentioned in the transformation rule, that entity must already be presented in the ontology. In this case, the class name `GroceryItem` is already in our Grocery ontology.
+> **Important Note**: when an entity name (i.e., class, property or individual) is explicitly mentioned in the transformation rule, that entity must already present in the ontology. In this case, the class name `GroceryItem` is already in our Grocery ontology.
 
 Repeat the same steps to create the other sub-class declaration axiom. **Hint**: The target column is B and the sub-class name is `FoodStuff`
 
