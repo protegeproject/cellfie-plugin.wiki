@@ -5,7 +5,7 @@ In this short tutorial you will:
 * understand some basic yet useful MappingMaster syntax and functions,
 * import information and data from spreadsheet to an OWL ontology.
 
-The estimate completion time: **15-25 minutes**.
+The estimated completion time: **15-25 minutes**.
 
 ## STEP 1 - Starting Cellfie
 
@@ -14,6 +14,8 @@ To start the tutorial, you need first to download and open [posc-groceries.owl](
 To open Cellfie, select **Tools > Create axioms from Excel workbook...**
 
 Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true) in the **Open Excel Workbook** dialog and select **Open**. The Cellfie dialog window will immediately appear that will open up the given spreadsheet file. Feel free to browse the example sheets.
+
+> **Troubleshooting** Please make sure the base prefix in the Grocery ontology is `http://protege.stanford.edu/ontologies/grocery-ontology/`. We encounter a strange bug where Protégé keeps saving the end character is using hash #.
 
 ## STEP 2 - Creating Sub-Class Declaration Axiom
 
@@ -141,3 +143,21 @@ Individual: @A*(mm:uuidEncode)
           hasSugar @I*(xsd:integer),
           hasSodium @F*(xsd:integer mm:capturing("([0-9]+)"))
 ```
+
+## STEP 8 - Import Axioms to Ontology
+
+When you are done with writing the transformation rules, you can test your formulas by selecting the **Generate Axioms** button and preview the results. When you are ready to import to the ontology, you can select one of these two options:
+* **Add to current ontology** - Cellfie will insert all the generated axioms to the target ontology
+* **Add to a new ontology** - Cellfie will create a new ontology and insert all the generated axioms there. The target ontology will become an imported ontology.
+
+For this exercise, select **Add to current ontology** and see the new axioms in the Grocery ontology.
+
+## Conclusion
+
+MappingMaster provides the flexibility to import spreadsheet data to OWL ontology constructs. For more information please refer to the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) to get the complete syntax and functions guide.
+
+## Help and Support
+
+The complete transformation rules for this tutorial can be found [here](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.json).
+
+If you have questions about MappingMaster or Cellfie, please address them to us via [Protégé User Support](http://protege.stanford.edu/support.php) mailing list.
