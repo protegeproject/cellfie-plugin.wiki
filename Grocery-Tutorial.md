@@ -19,7 +19,7 @@ Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wik
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-The main task working with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple class declaration axiom from **Grocery Items** sheet. In particular we are interested to declare all cells in column A are classes.
+The main task working with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple class declaration axiom from **Grocery Items** sheet. In particular we are interested to declare all cells in column A are names of classes.
 
 ![Grocery Items sheet](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-items-sheet.png)
 
