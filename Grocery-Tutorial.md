@@ -17,20 +17,30 @@ Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wik
 
 > **Troubleshooting** Please make sure the base prefix in the Grocery ontology is `http://protege.stanford.edu/ontologies/grocery-ontology/`. You can check this base prefix by selecting the menu **Window > Views > Ontology views > Ontology prefixes**. The base prefix is the one with a blank prefix name.
 
-## STEP 2 - Creating Sub-Class Declaration Axiom
+## STEP 2 - Creating Class Declaration Axiom
 
-The main task working with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple sub-class declaration axiom from **Grocery Items** sheet. In particular we are interested to say "all rows in column A are subclass of `GroceryItem` and all rows in column B are subclass of `FoodStuff`.
+The main task working with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple class declaration axiom from **Grocery Items** sheet. In particular we are interested to declare all cells in column A are classes.
 
 ![Grocery Items sheet](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-items-sheet.png)
 
-To make the "transformation" formula as above, select the **Add** button and insert these parameters below:
+To start making the "transformation" formula, select the **Add** button and insert these parameters below:
 * Sheet name: `Grocery Item`
 * Start column: `A`
 * End column: `A`
 * Start row: `2`
 * End row: `+`
 
-The parameters above set a selection range in the target sheet from A2 to A14. Continue to the text field by typing:
+The parameters above set a selection range in the target sheet from A2 to A14. Notice the selection wildcard '+' indicates the last index. Continue to the text field by typing:
+```
+Class: @A*
+```
+and select **OK** to save it.
+
+## STEP 3 - Creating Sub-Class Axiom
+
+Next we are interested to add a statement that "all cells in column A are subclass of `GroceryItem`.
+
+Using the previous transformation rule, modify the rule expression as follows: (**Hint**: you can do a double-click over the selected rule to open the edit window).
 ```
 Class: @A*
    SubClassOf: GroceryItem
@@ -39,11 +49,11 @@ and select **OK** to save it.
 
 > **Important Note**: when an entity name (i.e., class, property or individual) is explicitly mentioned in the transformation rule, that entity must already present in the ontology. In this case, the class name `GroceryItem` is already in our Grocery ontology.
 
-Repeat the same steps to create the other sub-class declaration axiom. **Hint**: The target column is B and the sub-class name is `FoodStuff`
+> **Try It Out**: Repeat the same steps to create another sub-class axiom that states all cells in column B are subclass of `FoodStuff`.
 
-## STEP 3 - Creating Annotation Assertion Axiom
+## STEP 4 - Creating Annotation Assertion Axiom
 
-We are going to modify the existing rule to add this assertion axiom. Double-click on the "Class: @A* SubClassOf: GroceryItem" rule to open the edit dialog. Modify the parameters to include the last column such that we are now selecting from A2 to D14.
+We can add more statements to include some annotations in our "sub-class GroceryItem" axiom. However notice that adding these annotations require the selection range to be extended. Therefore, first we need to modify the selection range parameters to include the last column such that we are now selecting from A2 to D14.
 * Sheet name: `Grocery Item`
 * Start column: `A`
 * End column: `+`
@@ -67,7 +77,7 @@ Class: @A*
                 foaf:depiction @D*(mm:IRI)
 ```
 
-## STEP 4 - Creating Some Value Restriction Axiom
+## STEP 5 - Creating Some Value Restriction Axiom
 
 We are now moving to **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalogue. Do the adding new transformation rule and insert these parameters as follows:
 * Sheet name: `Food Ingredient`
@@ -78,10 +88,10 @@ We are now moving to **Food Ingredient** sheet. This sheet contains the recipe o
 * Rule:
 ```
 Class: @A*
-   SubClassOf: containsFoodStuff some @B*
+   SubClassOf: hasIngredient some @B*
 ```
 
-## STEP 5 - Creating Individual Declaration Axiom
+## STEP 6 - Creating Individual Declaration Axiom
 
 We are going to use the **Nutritional Info** sheet to create some individuals that belong to `NutritionalInformation` class.
 
@@ -99,7 +109,7 @@ Creating names for individuals can be a tricky work especially when the spreadsh
 
 Feel free to experiment on these two options by selecting **Generate Axioms** and scroll the preview window to see the output names.
 
-## STEP 6 - Creating Individual Assertion Axiom
+## STEP 7 - Creating Individual Assertion Axiom
 
 Now we would like to include some properties and the values into our individuals.
 
@@ -117,7 +127,7 @@ Individual: @A*(mm:hashEncode)
 ```
 The example above includes 4 data properties with the corresponding value locations in the spreadsheeet.
 
-## STEP 7 - Assigning Datatypes
+## STEP 8 - Assigning Datatypes
 
 Notice that if you select **Generate Axioms** again, all the values for the individual properties are in string datatype (remember, by default Cellfie assumes property assertions always be a string literal value). In order to change the type you can use the datatype directives. Cellfie supports 13 standard datatypes to accommodate your needs:
 * `xsd:string` (by default)
@@ -143,7 +153,7 @@ Individual: @A*(mm:uuidEncode)
           hasSugar @I*(xsd:integer)
 ```
 
-## STEP 8 - Using Functions
+## STEP 9 - Using Functions
 
 It is possible to improve our numeric presentation by using the `mm:decimalFormat` function. This function allows you to create a custom pattern for leading zero and thousands separator, e.g., "###,###.00"
 
@@ -166,7 +176,7 @@ Individual: @A*(mm:uuidEncode)
           hasSodium @F*(xsd:integer mm:capturing("([0-9]+)"))
 ```
 
-## STEP 9 - Import Axioms to Ontology
+## STEP 10 - Import Axioms to Ontology
 
 When you are done with writing the transformation rules, you can test your formulas by selecting the **Generate Axioms** button and preview the results. When you are ready to import to the ontology, you can select one of these two options:
 * **Add to current ontology** - Cellfie will insert all the generated axioms to the current active ontology
