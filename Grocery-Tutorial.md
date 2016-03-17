@@ -120,6 +120,7 @@ Now we would like to include some properties and the values into our individuals
 * End row: `+` 
 ```
 Individual: @A*(mm:hashEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*,
           hasSaturatedFat @C*,
@@ -147,6 +148,7 @@ Notice that if you select **Generate Axioms** again, all the values for the indi
 We can revise our initial rule to use the proper datatypes following the nutritional facts in our spreadsheet, such as:
 ```
 Individual: @A*(mm:uuidEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*(xsd:decimal),
           hasSaturatedFat @C*(xsd:decimal),
@@ -159,6 +161,7 @@ It is possible to improve our numeric presentation by using the `mm:decimalForma
 
 ```
 Individual: @A*(mm:uuidEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
@@ -169,6 +172,7 @@ Use the `mm:capturing` function to extract a particular text segment from the sh
 
 ```
 Individual: @A*(mm:uuidEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
