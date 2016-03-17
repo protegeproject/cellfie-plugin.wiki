@@ -5,7 +5,7 @@ In this short tutorial you will:
 * understand some basic yet useful MappingMaster syntax and functions,
 * import information and data from a spreadsheet to an OWL ontology.
 
-The estimated completion time: **15-25 minutes**.
+The estimated completion time: **20-30 minutes**.
 
 ## STEP 1 - Starting Cellfie
 
