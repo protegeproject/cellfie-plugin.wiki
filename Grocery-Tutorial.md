@@ -30,7 +30,7 @@ To start making the "transformation" formula, select the **Add** button and inse
 * Start row: `2`
 * End row: `+`
 
-The parameters above set a selection range in the target sheet from A2 to A14. Notice the selection wildcard '+' indicates the last index. Continue to the text field by typing:
+The parameters above set a selection range in the target sheet from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter which indicates the selection to the last row index. Continue to the text field by typing:
 ```
 Class: @A*
 ```
