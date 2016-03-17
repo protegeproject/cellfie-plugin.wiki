@@ -34,7 +34,7 @@ The parameters above set a selection range in the target sheet from A2 to A14. N
 ```
 Class: @A*
 ```
-and select **OK** to save it.
+and select **OK** to save it. Click on the "Generate Axioms" button to see the output preview and use the "Cancel" button to close the preview window (we are not doing import yet).
 
 ## STEP 3 - Creating Sub-Class Axiom
 
@@ -45,7 +45,7 @@ Using the previous transformation rule, modify the rule expression as follows: (
 Class: @A*
    SubClassOf: GroceryItem
 ```
-and select **OK** to save it.
+and select **OK** to save it. Again feel free to click on the "Generate Axioms" button to see the preview.
 
 > **Important Note**: when an entity name (i.e., class, property or individual) is explicitly mentioned in the transformation rule, that entity must already present in the ontology. In this case, the class name `GroceryItem` is already in our Grocery ontology.
 
@@ -53,7 +53,7 @@ and select **OK** to save it.
 
 ## STEP 4 - Creating Annotation Assertion Axiom
 
-We can add more statements to include some annotations in our "sub-class GroceryItem" axiom. However notice that adding these annotations require the selection range to be extended. Therefore, first we need to modify the selection range parameters to include the last column such that we are now selecting from A2 to D14.
+We can add more statements to include some annotations in our "SubClassOf-GroceryItem" axiom. Notice that adding these annotations require the selection range to be extended. So first we need to modify the selection range parameters to include the last column such that we are now selecting from A2 to D14.
 * Sheet name: `Grocery Item`
 * Start column: `A`
 * End column: `+`
