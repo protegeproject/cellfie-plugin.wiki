@@ -91,9 +91,9 @@ Class: @A*
    SubClassOf: hasIngredient some @B*
 ```
 
-## STEP 6 - Creating Individual Declaration Axiom
+## STEP 6 - Creating Class Assertion Axiom
 
-We are going to use the **Nutritional Info** sheet to create some individuals that belong to `NutritionalInformation` class.
+We are going to use the **Nutritional Info** sheet to create some individuals and they belong to `NutritionalInformation` class.
 
 * Sheet name: `Nutritional Info`
 * Start column: `A`
@@ -109,9 +109,9 @@ Creating names for individuals can be a tricky work especially when the spreadsh
 
 Feel free to experiment on these two options by selecting **Generate Axioms** and scroll the preview window to see the output names.
 
-## STEP 7 - Creating Individual Assertion Axiom
+## STEP 7 - Creating Property Assertion Axiom
 
-Now we would like to include some properties and the values into our individuals. So let's create a new transformation rule and add these parameters below:
+Now we would like to include some values into our individual's properties. So let's create a new transformation rule and add these parameters below:
 * Sheet name: `Nutritional Info`
 * Start column: `A`
 * End column: `+`
