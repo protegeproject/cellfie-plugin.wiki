@@ -28,7 +28,7 @@ To start making the "transformation" formula, select the **Add** button and type
 * Start row: `2`
 * End row: `+`
 
-(**Note**: Starting from version 1.6 the task to type the input parameters can be replaced by making a cell range selection in the Workbook view. If there is no preselection then Cellfie will automatically assume it will use the whole sheet)
+> **Observe**: Starting from version 1.6, use the interactive mode to fill the input parameters by making a cell range selection in the Workbook view. If no selection was made, Cellfie will automatically assume the selection for the entire rows in column A.
 
 The parameters above set a selection range in the "Grocery Item" from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter. The wildcard tells Cellfie to pick the row until the last index. The wildcard works similarly for the "End column" parameter.
 
@@ -76,7 +76,7 @@ Inform the detail about the language in the annotation by appending the `xml:lan
 Class: @A*
    SubClassOf: GroceryItem
    Annotations: rdfs:comment @C*(xml:lang="en"),
-                foaf:depiction @D*(mm:IRI)
+                foaf:depiction @D*(IRI)
 ```
 
 ## STEP 5 - Creating Some Value Restriction Axiom
