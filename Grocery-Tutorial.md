@@ -1,59 +1,61 @@
-This page will give you a walkthrough for those who are new to Cellfie plugin. We are going to provide you a step-by-step tutorial that you can follow the each step and at the end you are going to develop a Grocery ontology from an Excel spreadsheet.
+This page will give you a walkthrough for those who are new to Cellfie plugin. We are going to provide you a step-by-step tutorial for developing a Grocery ontology from an Excel workbook.
 
 In this short tutorial you will:
 * learn how to work with Cellfie UI,
-* understand some basic yet useful MappingMaster syntax and functions,
-* import information and data from a spreadsheet to an OWL ontology.
+* understand some basic yet useful MappingMaster syntax and directives,
+* convert Excel cells to OWL axioms and import them into an OWL ontology.
 
 The estimated completion time: **20-30 minutes**.
 
 ## STEP 1 - Starting Cellfie
 
-To start the tutorial, you need first to download and open [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) in Protégé. This will become our initial ontology that will provide the frame about our grocery information. Feel free to browse the class and property hierarchy tree before continuing.
+Before we begin the tutorial, you need first to download the example ontology [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) and the Excel workbook [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true). The ontology is the baseline for our grocery ontology model. Feel free to browse the class and property hierarchy before continuing.
 
-To open Cellfie, select **Tools > Create axioms from Excel workbook...**
+To start the Cellfie plugin, select **Tools > Create axioms from Excel workbook...**
 
-Open the file [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true) in the **Open Excel Workbook** dialog. The Cellfie window will immediately appear that will open up the input spreadsheet file. Feel free to browse the example sheets.
-
-> **Troubleshooting** Please make sure the base prefix in the Grocery ontology is `http://protege.stanford.edu/ontologies/grocery-ontology/`. You can check this base prefix by selecting the menu **Window > Views > Ontology views > Ontology prefixes**. The base prefix is the one with a blank prefix name.
+Load the Excel file in the prompted dialog and Cellfie will appear with the content of the Excel file. Feel free to browse the given sheets.
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-The main task working with Cellfie is to create the _Transformation Rules_ using the MappingMaster DSL syntax and functions. In this step we are going to create a simple class declaration axiom from **Grocery Items** sheet. In particular we are interested to declare all cells in column A are names of classes.
+Working with Cellfie is about creating the _Transformation Rules_ that define the mapping between the cell values and the OWL axiom structure. In this step, we are going to create a simple class declaration axiom from the **Grocery Items** sheet. In particular, we are going to declare all cells in column A as OWL classes.
 
 ![Grocery Items sheet](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-items-sheet.png)
 
-To start making the "transformation" formula, select the **Add** button and insert these parameters below:
+To start making the "transformation" formula, select the **Add** button and type all these parameters below:
 * Sheet name: `Grocery Item`
 * Start column: `A`
 * End column: `A`
 * Start row: `2`
 * End row: `+`
 
-The parameters above set a selection range in the target sheet from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter which indicates the selection to the last row index. Continue to the text field by typing:
+(**Note**: Starting from version 1.6 the task to type the input parameters can be replaced by making a cell range selection in the Workbook view. If there is no preselection then Cellfie will automatically assume it will use the whole sheet)
+
+The parameters above set a selection range in the "Grocery Item" from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter. The wildcard tells Cellfie to pick the row until the last index. The wildcard works similarly for the "End column" parameter.
+
+Continue typing inside the "Rule" text area and select **OK** to save it.
 ```
 Class: @A*
 ```
-and select **OK** to save it. Click on the "Generate Axioms" button to see the output preview and use the "Cancel" button to close the preview window (we are not doing import yet).
+Select the "Generate Axioms" to see the result preview. Select the "Cancel" button to close the preview window (we are not doing the import yet).
 
 ## STEP 3 - Creating Sub-Class Axiom
 
-Next we are interested to add a statement that "all cells in column A are subclass of `GroceryItem`.
+Next, we are going to create "all cells in column A are the subclass of 'GroceryItem`.
 
-Using the previous transformation rule, modify the rule expression as follows: (**Hint**: you can do a double-click over the selected rule to open the edit window).
+Using the previous transformation rule, modify the rule expression as below and select **OK** to save it. (**Hint**: you can do a double-click over the selected rule to open the edit window).
 ```
 Class: @A*
    SubClassOf: GroceryItem
 ```
-and select **OK** to save it. Again feel free to click on the "Generate Axioms" button to see the preview.
+Select the "Generate Axioms" to see the preview.
 
-> **Important Note**: when an entity name (i.e., class, property or individual) is explicitly mentioned in the transformation rule, that entity must already present in the ontology. In this case, the class name `GroceryItem` is already in our Grocery ontology.
+> **Observe**: Cellfie requires the entity (i.e., class, property or individual) to be present in the ontology when its name is explicitly typed in the transformation rule. In the example above, the class name `GroceryItem` must already be present in the Grocery ontology.
 
-> **Try It Out**: Repeat the same steps to create another sub-class axiom that states all cells in column B are subclass of `FoodStuff`.
+> **Try It Out**: Repeat the same steps to create another subclass axiom that states all cells in column B are the subclass of `FoodStuff`.
 
 ## STEP 4 - Creating Annotation Assertion Axiom
 
-We can add more statements to include some annotations in our "SubClassOf-GroceryItem" axiom. Notice that adding these annotations require the selection range to be extended. So first we need to modify the selection range parameters to include the last column such that we are now selecting from A2 to D14.
+We can add more statements by including two annotations in our "SubClassOf-GroceryItem" axiom. Make sure you have the input parameters as below:
 * Sheet name: `Grocery Item`
 * Start column: `A`
 * End column: `+`
@@ -65,11 +67,11 @@ Append the existing rule by typing the annotation assertions as follows:
 Class: @A*
    SubClassOf: GroceryItem
    Annotations: rdfs:comment @C*,
-                foaf:depiction @D*(mm:IRI)
+                foaf:depiction @D*(IRI)
 ```
-By default, every property assertion axiom will be assumed to have a literal value. In order to tell Cellfie that the actual value is an IRI (rather than a literal) we need to append the `mm:IRI` directive.
+> **Observe**: By default, Cellfie treats annotation assertion values as a Literal. To change the type as an IRI, append the `IRI` directive after the cell reference notation (see the `foaf:depiction` example above)
 
-Additionally use the `xml:lang` directive if you want to add the language information in the comment property.
+Inform the detail about the language in the annotation by appending the `xml:lang` directive.
 ```
 Class: @A*
    SubClassOf: GroceryItem
@@ -79,7 +81,7 @@ Class: @A*
 
 ## STEP 5 - Creating Some Value Restriction Axiom
 
-We are now moving to **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalogue. Do the adding new transformation rule and insert these parameters as follows:
+We are now moving to **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalog. Do the adding new transformation rule and insert these parameters as follows:
 * Sheet name: `Food Ingredient`
 * Start column: `A`
 * End column: `B`
@@ -107,7 +109,7 @@ Individual: @A*(mm:hashEncode)
 
 Creating names for individuals can be a tricky work especially when the spreadsheet doesn't provide these names. Cellfie has two options to generate each individual name automatically: `mm:hashEncode` or `mm:uuidEncode`. The difference between both is that the first option will use the input cell value to generate the name rather than to auto-generate it as in UUID encoding option.
 
-Feel free to experiment on these two options by selecting **Generate Axioms** and scroll the preview window to see the output names.
+Feel free to experiment with these two options by selecting **Generate Axioms** and scroll the preview window to see the output names.
 
 ## STEP 7 - Creating Property Assertion Axiom
 
@@ -178,7 +180,7 @@ Individual: @A*(mm:uuidEncode)
 ## STEP 10 - Import Axioms to Ontology
 
 When you are done with writing the transformation rules, you can test your formulas by selecting the **Generate Axioms** button and preview the results. When you are ready to import to the ontology, you can select one of these two options:
-* **Add to current ontology** - Cellfie will insert all the generated axioms to the current active ontology
+* **Add to current ontology** - Cellfie will insert all the generated axioms to the currently active ontology
 * **Add to a new ontology** - Cellfie will create a new ontology and insert all the generated axioms there. The active ontology will become an imported ontology which is automatically embedded in the new ontology.
 
 For this exercise, select **Add to current ontology** and see the new axioms in the Grocery ontology.
