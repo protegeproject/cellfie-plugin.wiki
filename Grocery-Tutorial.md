@@ -5,7 +5,7 @@ In this short tutorial you will:
 * understand some basic MappingMaster syntax and directives to create the transformation rules,
 * generate the OWL axioms from the Excel cells and import them into an OWL ontology.
 
-The estimated completion time: **20-35 minutes**.
+The estimated completion time: **30-45 minutes**.
 
 ## Setup and Installation
 
