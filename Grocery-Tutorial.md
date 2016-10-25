@@ -28,41 +28,38 @@ To start making the "transformation" formula, select the **Add** button and type
 * Start row: `2`
 * End row: `+`
 
-> **Observe**: Starting from version 1.6, use the interactive mode to fill the input parameters by making a cell range selection in the Workbook view. If no selection was made, Cellfie will automatically assume the selection for the entire rows in column A.
+The parameters above place a cell range selection in the "Grocery Item" from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter. The wildcard tells Cellfie to pick the row until the last index. The wildcard works similarly for the "End column" parameter.
 
-The parameters above set a selection range in the "Grocery Item" from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter. The wildcard tells Cellfie to pick the row until the last index. The wildcard works similarly for the "End column" parameter.
+> **Observe**: Starting from version 1.6, use the interactive mode to fill the input parameters by making a cell range selection in the Workbook view.
 
-Continue typing inside the "Rule" text area and select **OK** to save it.
+Type the expression below inside the "Rule" text area and select **OK** to save it.
 ```
 Class: @A*
 ```
+> **Observe**: The `@A*` is called the cell reference notation. The notation is composed of 3 elements: `@` + `column-name` + `row-number`. The asterisks `*` will follow the values in the column or row parameters, depending on where it is written in the notation. In the example above, the asterisks will inform Cellfie to refer to cells A2, A3, A4, ..., A12, A13, A14.
+
 Select the "Generate Axioms" to see the result preview. Select the "Cancel" button to close the preview window (we are not doing the import yet).
 
 ## STEP 3 - Creating Sub-Class Axiom
 
 Next, we are going to create "all cells in column A are the subclass of 'GroceryItem`.
 
-Using the previous transformation rule, modify the rule expression as below and select **OK** to save it. (**Hint**: you can do a double-click over the selected rule to open the edit window).
+Using the previous transformation rule, modify the rule expression as below and select **OK** to save it. (**Hint**: Use the "Edit" button or do a double-click over the selected rule to open the edit window).
 ```
 Class: @A*
    SubClassOf: GroceryItem
 ```
-Select the "Generate Axioms" to see the preview.
+> **Observe**: Cellfie requires the entity (i.e., class, property or individual) to be present in the ontology when its name is explicitly typed in the transformation rule. In the example above, our Grocery ontology has already the class name `GroceryItem`.
 
-> **Observe**: Cellfie requires the entity (i.e., class, property or individual) to be present in the ontology when its name is explicitly typed in the transformation rule. In the example above, the class name `GroceryItem` must already be present in the Grocery ontology.
+Select the "Generate Axioms" to see the preview.
 
 > **Try It Out**: Repeat the same steps to create another subclass axiom that states all cells in column B are the subclass of `FoodStuff`.
 
 ## STEP 4 - Creating Annotation Assertion Axiom
 
-We can add more statements by including two annotations in our "SubClassOf-GroceryItem" axiom. Make sure you have the input parameters as below:
-* Sheet name: `Grocery Item`
-* Start column: `A`
-* End column: `+`
-* Start row: `2`
-* End row: `+` 
+We are going to add more statements by including two annotations in our "SubClassOf-GroceryItem" axiom.
 
-Append the existing rule by typing the annotation assertions as follows:
+Modify the existing rule by typing two extra lines for our annotation assertions as below:
 ```
 Class: @A*
    SubClassOf: GroceryItem
@@ -81,10 +78,12 @@ Class: @A*
 
 ## STEP 5 - Creating Some Value Restriction Axiom
 
-We are now moving to **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalog. Do the adding new transformation rule and insert these parameters as follows:
+We are now moving to the **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalog.
+
+Add a new rule and make sure you have the input parameters as below:
 * Sheet name: `Food Ingredient`
 * Start column: `A`
-* End column: `B`
+* End column: `A`
 * Start row: `2`
 * End row: `+` 
 * Rule:
@@ -97,9 +96,10 @@ Class: @A*
 
 We are going to use the **Nutritional Info** sheet to create some individuals and they belong to `NutritionalInformation` class.
 
+Add a new rule and make sure you have the input parameters as below:
 * Sheet name: `Nutritional Info`
 * Start column: `A`
-* End column: `+`
+* End column: `A`
 * Start row: `2`
 * End row: `+` 
 ```
