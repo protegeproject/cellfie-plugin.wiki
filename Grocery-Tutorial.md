@@ -30,7 +30,7 @@ To create a new transformation rule, select the **Add** button and fill out all 
 * Start row: `2`
 * End row: `+`
 
-The parameters above renders a cell range selection in the "Grocery Item" sheet from A2 to A14. Notice the selection wildcard plus '+' at the "End row" parameter. This wildcard tells Cellfie to pick the row until the last index. It works similarly for the "End column" parameter, i.e., it tells Cellfie to pick the column until the last index.
+The parameters above renders a cell range selection in the "Grocery Item" sheet from A2 to A14. Notice the selection wildcard plus '+' at the "End row" parameter. This wildcard tells Cellfie to use the row up until the last index. It works similarly for the "End column" parameter, i.e., it tells Cellfie to use the column up until the last index.
 
 > **Observe**: Starting from version 2.1.0, you can use the interactive mode to fill out the input parameters by clicking-and-dragging to make a cell range selection in the Workbook view.
 
