@@ -30,7 +30,7 @@ To start making the "transformation" formula, select the **Add** button and type
 
 The parameters above place a cell range selection in the "Grocery Item" from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter. The wildcard tells Cellfie to pick the row until the last index. The wildcard works similarly for the "End column" parameter.
 
-> **Observe**: Starting from version 1.6, use the interactive mode to fill the input parameters by making a cell range selection in the Workbook view.
+> **Observe**: Starting from version 2.1.0, use the interactive mode to fill the input parameters by making a cell range selection in the Workbook view.
 
 Type the expression below inside the "Rule" text area and select **OK** to save it.
 ```
@@ -49,7 +49,7 @@ Using the previous transformation rule, modify the rule expression as below and 
 Class: @A*
    SubClassOf: GroceryItem
 ```
-> **Observe**: Cellfie requires the entity (i.e., class, property or individual) to be present in the ontology when its name is explicitly typed in the transformation rule. In the example above, our Grocery ontology has already the class name `GroceryItem`.
+> **Observe**: Cellfie requires the entity (i.e., class, property or individual) to be present in the ontology when its name is explicitly mentioned in the transformation rule. In the example above, our Grocery ontology has already the class name `GroceryItem`.
 
 Select the "Generate Axioms" to see the preview.
 
@@ -57,7 +57,7 @@ Select the "Generate Axioms" to see the preview.
 
 ## STEP 4 - Creating Annotation Assertion Axiom
 
-We are going to add more statements by including two annotations in our "SubClassOf-GroceryItem" axiom.
+We are going to add more axioms by including two annotations in our "SubClassOf-GroceryItem" axiom.
 
 Modify the existing rule by typing two extra lines for our annotation assertions as below:
 ```
@@ -66,7 +66,7 @@ Class: @A*
    Annotations: rdfs:comment @C*,
                 foaf:depiction @D*(IRI)
 ```
-> **Observe**: By default, Cellfie treats annotation assertion values as a Literal. To change the type as an IRI, append the `IRI` directive after the cell reference notation (see the `foaf:depiction` example above)
+> **Observe**: By default, Cellfie treats annotation assertion values as a String. To change the type as an IRI, append the `IRI` directive after the cell reference notation (see the `foaf:depiction` example above)
 
 Inform the detail about the language in the annotation by appending the `xml:lang` directive.
 ```
@@ -78,7 +78,7 @@ Class: @A*
 
 ## STEP 5 - Creating Some Value Restriction Axiom
 
-We are now moving to the **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalog.
+We are now switching to the **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalog.
 
 Add a new rule and make sure you have the input parameters as below:
 * Sheet name: `Food Ingredient`
@@ -94,7 +94,7 @@ Class: @A*
 
 ## STEP 6 - Creating Class Assertion Axiom
 
-We are going to use the **Nutritional Info** sheet to create some individuals and they belong to `NutritionalInformation` class.
+We are now switching again to **Nutritional Info** sheet to create some individuals for the `NutritionalInformation` class.
 
 Add a new rule and make sure you have the input parameters as below:
 * Sheet name: `Nutritional Info`
@@ -107,30 +107,29 @@ Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
 ```
 
-Creating names for individuals can be a tricky work especially when the spreadsheet doesn't provide these names. Cellfie has two options to generate each individual name automatically: `mm:hashEncode` or `mm:uuidEncode`. The difference between both is that the first option will use the input cell value to generate the name rather than to auto-generate it as in UUID encoding option.
+> **Observe**: Every OWL entity requires a unique identifier. Your data model in the spreadsheet might leave you out of explicit cells for mapping the names. Cellfie provides two options to generate a unique identifier by using either the cell value or the cell address. The `mm:hashEncode` will generate the hash string of the cell value and the `mm:uuidEncode` will generate a UUID based on the complete cell address.
 
-Feel free to experiment with these two options by selecting **Generate Axioms** and scroll the preview window to see the output names.
+Feel free to experiment with these two options by generating the axioms and previewing the results.
 
 ## STEP 7 - Creating Property Assertion Axiom
 
-Now we would like to include some values into our individual's properties. So let's create a new transformation rule and add these parameters below:
-* Sheet name: `Nutritional Info`
-* Start column: `A`
-* End column: `+`
-* Start row: `2`
-* End row: `+` 
+We now are going to add some property assertion axioms to the NutritionalInformation individuals.
+
+Modify the previous rule by typing four extra lines for our property assertions as below:
 ```
 Individual: @A*(mm:hashEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*,
           hasSaturatedFat @C*,
           hasSugar @I*
 ```
-The example above includes 4 data properties with the corresponding value locations in the spreadsheeet.
 
 ## STEP 8 - Assigning Datatypes
 
-Notice that if you select **Generate Axioms** again, all the values for the individual properties are in string datatype (remember, by default Cellfie assumes property assertions always be a string literal value). In order to change the type you can use the datatype directives. Cellfie supports 13 standard datatypes to accommodate your needs:
+Notice the string datatype in all the values of the property assertions. Remember, Cellfie treats assertion values as a String by default. You can change the datatype by explicitly specifying the type in the rule.
+
+Cellfie supports 13 standard datatypes as follows:
 * `xsd:string` (by default)
 * `xsd:boolean`
 * `xsd:double`
@@ -145,9 +144,10 @@ Notice that if you select **Generate Axioms** again, all the values for the indi
 * `xsd:time`
 * `rdf:PlainLiteral` (automatically assumed if you use `xml:lang` directive)
 
-We can revise our initial rule to use the proper datatypes following the nutritional facts in our spreadsheet, such as:
+Modify the previous rule by assigning the proper datatype for our nutritional facts in the spreadsheet as below:
 ```
-Individual: @A*(mm:uuidEncode)
+Individual: @A*(mm:hashEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*(xsd:decimal),
           hasSaturatedFat @C*(xsd:decimal),
@@ -156,20 +156,24 @@ Individual: @A*(mm:uuidEncode)
 
 ## STEP 9 - Using Functions
 
-It is possible to improve our numeric presentation by using the `mm:decimalFormat` function. This function allows you to create a custom pattern for leading zero and thousands separator, e.g., "###,###.00"
+It is possible to improve our numeric presentation by using the `mm:decimalFormat` function. This function allows you to create a custom pattern for the leading zero and thousands separator, e.g., "###,###.00"
 
+Modify the previous rule by adding a nice decimal format for the total fat and the saturated fat as below:
 ```
-Individual: @A*(mm:uuidEncode)
+Individual: @A*(mm:hashEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSugar @I*(xsd:integer)
 ```
 
-Use the `mm:capturing` function to extract a particular text segment from the sheet cells. The function takes a regular expression (regex) to extract the text. The example below will capture the amount of sodium contained in the food item without the measurement unit.
+Use the `mm:capturing` function to extract a particular text segment from a cell using a regular expression (regex).
 
+Let's modify again our previous rule by capturing the amount of sodium without the measurement unit as below
 ```
-Individual: @A*(mm:uuidEncode)
+Individual: @A*(mm:hashEncode)
+   Types: NutritionalInformation
    Facts: productName @A*,
           hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
@@ -179,11 +183,15 @@ Individual: @A*(mm:uuidEncode)
 
 ## STEP 10 - Import Axioms to Ontology
 
-When you are done with writing the transformation rules, you can test your formulas by selecting the **Generate Axioms** button and preview the results. When you are ready to import to the ontology, you can select one of these two options:
-* **Add to current ontology** - Cellfie will insert all the generated axioms to the currently active ontology
-* **Add to a new ontology** - Cellfie will create a new ontology and insert all the generated axioms there. The active ontology will become an imported ontology which is automatically embedded in the new ontology.
+You can test your transformation rules by generating the axioms and looking the result preview. When you are happy with the results, you can now import these axioms to an ontology.
 
-For this exercise, select **Add to current ontology** and see the new axioms in the Grocery ontology.
+> **Observe**: Starting from version 2.1.0, you have the option to pick which transformation rules for generating the axioms.
+
+There are two options to import axioms to an ontology:
+* **Add to current ontology** - Cellfie will insert all the generated axioms to the currently active ontology
+* **Add to a new ontology** - Cellfie will create a new ontology and insert all the generated axioms. The new ontology will have an import axiom that will point to the original ontology.
+
+For this exercise, select the **Add to current ontology** button and see the new axioms in the Grocery ontology.
 
 ## Conclusion
 
