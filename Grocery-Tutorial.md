@@ -20,7 +20,9 @@ The ontology contains a baseline for the grocery domain model, the Excel workboo
 
 ## STEP 1 - Starting Cellfie
 
-To start the Cellfie plugin, select **Tools > Create axioms from Excel workbook...**. Load the Excel file in the prompted dialog and Cellfie will appear with the content of the Excel file.
+Open the grocery ontology using Protégé and make sure it is the currently active ontology.
+
+Select **Tools > Create axioms from Excel workbook...** to open the Cellfie window. Load the Excel file in the prompted dialog and Cellfie will appear with the content of the Excel file.
 
 <img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/cellfie-2.1.0-ui.png" width="800">
 
