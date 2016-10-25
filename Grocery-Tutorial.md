@@ -16,7 +16,7 @@ There are three files to download:
 - [Excel workbook](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.xlsx) -- alternative URL: https://git.io/vPhdP
 - (optional) [Transformation rules](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.json) -- alternative URL: https://git.io/vPjcs
 
-The ontology contains a baseline for the grocery ontology model, the Excel workbook contains our dataset and the transformation rules file contains all the rules used in this tutorial. Feel free to examine and browse those files before continuing.
+The ontology contains a baseline for the grocery domain model, the Excel workbook contains our dataset and the transformation rules file contains all the rules used in this tutorial. Feel free to examine and browse those files before continuing.
 
 ## STEP 1 - Starting Cellfie
 
