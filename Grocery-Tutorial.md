@@ -1,36 +1,38 @@
-This page will give you a walkthrough for those who are new to Cellfie plugin. We are going to provide you a step-by-step tutorial for developing a Grocery ontology from an Excel workbook.
+This tutorial will give you a quick introduction of Cellfie plugin. We are going to guide you step-by-step in developing a sample case ontology from an Excel workbook about grocery items.
 
 In this short tutorial you will:
-* learn how to work with Cellfie UI,
-* understand some basic yet useful MappingMaster syntax and directives,
-* convert Excel cells to OWL axioms and import them into an OWL ontology.
+* learn on how to work with plugin UI,
+* understand some basic MappingMaster syntax and directives to create the transformation rules,
+* generate the OWL axioms from the Excel cells and import them into an OWL ontology.
 
-The estimated completion time: **20-30 minutes**.
+The estimated completion time: **20-35 minutes**.
+
+## Setup and Installation
+
+Before we begin the tutorial, you need first to download our barebone ontology [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) and our example Excel workbook [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true). The ontology contains a baseline for the grocery ontology model and the Excel workbook contains our dataset. Feel free to examine and browse both files before continuing.
 
 ## STEP 1 - Starting Cellfie
 
-Before we begin the tutorial, you need first to download the example ontology [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) and the Excel workbook [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true). The ontology is the baseline for our grocery ontology model. Feel free to browse the class and property hierarchy before continuing.
+To start the Cellfie plugin, select **Tools > Create axioms from Excel workbook...**. Load the Excel file in the prompted dialog and Cellfie will appear with the content of the Excel file.
 
-To start the Cellfie plugin, select **Tools > Create axioms from Excel workbook...**
+<img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/cellfie-2.1.0-ui.png" width="800">
 
-Load the Excel file in the prompted dialog and Cellfie will appear with the content of the Excel file. Feel free to browse the given sheets.
+Working with Cellfie is about creating the _Transformation Rules_ that define the mapping between the cell values and the OWL axiom structure. The following steps will show you how to create these rules for different types of OWL axiom. 
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-Working with Cellfie is about creating the _Transformation Rules_ that define the mapping between the cell values and the OWL axiom structure. In this step, we are going to create a simple class declaration axiom from the **Grocery Items** sheet. In particular, we are going to declare all cells in column A as OWL classes.
+We are going to create a simple class declaration axiom from the **Grocery Items** sheet. In particular, we are going to declare each cell in column A as an OWL class.
 
-![Grocery Items sheet](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-items-sheet.png)
-
-To start making the "transformation" formula, select the **Add** button and type all these parameters below:
+To create a new transformation rule, select the **Add** button and fill out all the parameters as below:
 * Sheet name: `Grocery Item`
 * Start column: `A`
 * End column: `A`
 * Start row: `2`
 * End row: `+`
 
-The parameters above place a cell range selection in the "Grocery Item" from A2 to A14. Notice the selection wildcard '+' at the "End row" parameter. The wildcard tells Cellfie to pick the row until the last index. The wildcard works similarly for the "End column" parameter.
+The parameters above renders a cell range selection in the "Grocery Item" sheet from A2 to A14. Notice the selection wildcard plus '+' at the "End row" parameter. This wildcard tells Cellfie to pick the row until the last index. It works similarly for the "End column" parameter, i.e., it tells Cellfie to pick the column until the last index.
 
-> **Observe**: Starting from version 2.1.0, use the interactive mode to fill the input parameters by making a cell range selection in the Workbook view.
+> **Observe**: Starting from version 2.1.0, you can use the interactive mode to fill out the input parameters by clicking-and-dragging to make a cell range selection in the Workbook view.
 
 Type the expression below inside the "Rule" text area and select **OK** to save it.
 ```
@@ -170,7 +172,7 @@ Individual: @A*(mm:hashEncode)
 
 Use the `mm:capturing` function to extract a particular text segment from a cell using a regular expression (regex).
 
-Let's modify again our previous rule by capturing the amount of sodium without the measurement unit as below
+Let's modify again our previous rule by capturing the amount of sodium without the measurement unit as below:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
