@@ -9,7 +9,9 @@ The estimated completion time: **20-35 minutes**.
 
 ## Setup and Installation
 
-Before we begin the tutorial, you need first to download our barebone ontology [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) and our example Excel workbook [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true). The ontology contains a baseline for the grocery ontology model and the Excel workbook contains our dataset. Feel free to examine and browse both files before continuing.
+Cellfie has become part of Protégé 5.0 distribution so you don't have to install it manually. However, you might need to upgrade its version occasionally from Protégé plugin auto-update, or by manually check **File > Check for plugins...**.
+
+Before we begin the tutorial, you have to first download our barebone ontology [posc-groceries.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) and our example Excel workbook [posc-groceries.xlsx](https://github.com/protegeproject/github-wiki-resources/blob/master/cellfie/Working-Samples/posc-groceries.xlsx?raw=true). The ontology contains a baseline for the grocery ontology model and the Excel workbook contains our dataset. Feel free to examine and browse both files before continuing.
 
 ## STEP 1 - Starting Cellfie
 
