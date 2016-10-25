@@ -11,11 +11,12 @@ The estimated completion time: **30-45 minutes**.
 
 Cellfie has become part of Protégé 5.0 distribution so you don't have to install it manually. However, you might need to upgrade its version occasionally from Protégé plugin auto-update, or by manually check at **File > Check for plugins...**.
 
-There are two files to download:
-- [posc-grocery.owl](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) -- alternative URL: https://git.io/vPhdf,
-- [posc-groceries.xlsx](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.xlsx) -- alternative URL: https://git.io/vPhdP
+There are three files to download:
+- [Grocery ontology](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) -- alternative URL: https://git.io/vPhdf,
+- [Excel workbook](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.xlsx) -- alternative URL: https://git.io/vPhdP
+- (optional) [Transformation rules](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.json) -- alternative URL: https://git.io/vPjcs
 
-The ontology contains a baseline for the grocery ontology model and the Excel workbook contains our dataset. Feel free to examine and browse both files before continuing.
+The ontology contains a baseline for the grocery ontology model, the Excel workbook contains our dataset and the transformation rules file contains all the rules used in this tutorial. Feel free to examine and browse those files before continuing.
 
 ## STEP 1 - Starting Cellfie
 
@@ -206,7 +207,5 @@ For this exercise, select the **Add to current ontology** button and see the new
 MappingMaster provides the flexibility to import spreadsheet data to OWL ontology constructs. For more information please refer to the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) to get the complete syntax and functions guide.
 
 ## Help and Support
-
-The complete transformation rules for this tutorial can be found [here](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.json).
 
 If you have questions about MappingMaster or Cellfie, please address them to us via [Protégé User Support](http://protege.stanford.edu/support.php) mailing list.
