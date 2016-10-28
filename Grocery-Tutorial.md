@@ -32,7 +32,7 @@ Working with Cellfie is about creating the _Transformation Rules_ that define th
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-We are going to create a simple class declaration axiom from the **Grocery Items** sheet. In particular, we are going to declare each cell in column A as an OWL class.
+We are going to create a simple class declaration axiom from the **Grocery Items** sheet that will make each cell in column A an OWL class.
 
 To create a new transformation rule, select the **Add** button and fill out all the parameters as below:
 * Sheet name: `Grocery Item`
@@ -41,47 +41,49 @@ To create a new transformation rule, select the **Add** button and fill out all 
 * Start row: `2`
 * End row: `+`
 
-The parameters above renders a cell range selection in the "Grocery Item" sheet from A2 to A14. Notice the selection wildcard plus '+' at the "End row" parameter. This wildcard tells Cellfie to use the row up until the last index. It works similarly for the "End column" parameter, i.e., it tells Cellfie to use the column up until the last index.
+The parameters above tells a cell range selection from A2 to A14 in the "Grocery Item" sheet. Notice the wildcard character '+' at the "End row" parameter. This wildcard will tell Cellfie to use the last row index in the spreadsheet. It works similarly for the "End column" parameter, i.e., to use the last column index in the spreadsheet.
 
-> **Observe**: Starting from version 2.1.0, you can use the interactive mode to fill out the input parameters by clicking-and-dragging to make a cell range selection in the Workbook view.
+> **Note**: Starting from version 2.1.0, you can use the interactive mode to fill out the input parameters by creating the cell range selection in the Workbook view.
 
-Type the expression below inside the "Rule" text area and select **OK** to save it.
+Next, type the expression below inside the "Rule" field and select **OK** to save it.
 ```
 Class: @A*
 ```
-> **Observe**: The `@A*` is called the cell reference notation. The notation is composed of 3 elements: `@` + `column-name` + `row-number`. The asterisks `*` will follow the values in the column or row parameters, depending on where it is written in the notation. In the example above, the asterisks will inform Cellfie to refer to cells A2, A3, A4, ..., A12, A13, A14.
+> **Note**: The `@A*` is called the cell reference notation. The notation is composed of 3 elements: `@` + `column-name` + `row-number`. The asterisks `*` at the `row-number` position means any index number between the "Start row" and "End row" parameters. In this example, `@A*` will refer to cells A2, A3, ..., A13, A14.
 
-Select the "Generate Axioms" to see the result preview. Select the "Cancel" button to close the preview window (we are not doing the import yet).
+Select "Generate Axioms" and a preview window will appear with a list of generated axioms. Close the preview window by selecting the "Cancel" button.
 
 ## STEP 3 - Creating Sub-Class Axiom
 
-Next, we are going to create "all cells in column A are the subclass of 'GroceryItem`.
+Next, we are going to create subclass axioms that will make all cells in column A subclasses of 'GroceryItem`.
 
-Using the previous transformation rule, modify the rule expression as below and select **OK** to save it. (**Hint**: Use the "Edit" button or do a double-click over the selected rule to open the edit window).
+Select our previous transformation rule and click the "Edit" button. Modify the rule expression as below and select **OK** to save it.
 ```
 Class: @A*
    SubClassOf: GroceryItem
 ```
-> **Observe**: Cellfie requires the entity (i.e., class, property or individual) to be present in the ontology when its name is explicitly mentioned in the transformation rule. In the example above, our Grocery ontology has already the class name `GroceryItem`.
 
-Select the "Generate Axioms" to see the preview.
+> **Note**: When an entity name is explicitly mentioned in the transformation rule, Cellfie requires the entity to be present in the ontology. In the example above, the class `GroceryItem` is already part of the Grocery ontology.
 
-> **Try It Out**: Repeat the same steps to create another subclass axiom that states all cells in column B are the subclass of `FoodStuff`.
+Select "Generate Axioms" and see the output preview.
+
+> **Exercise**: Repeat these same steps to create another subclass axiom that uses column B and the cells are subclasses of `FoodStuff`.
 
 ## STEP 4 - Creating Annotation Assertion Axiom
 
-We are going to add more axioms by including two annotations in our "SubClassOf-GroceryItem" axiom.
+We are going to add two annotations in each of our class declaration axiom, i.e., `rdfs:comment` and `foaf:depiction`.
 
-Modify the existing rule by typing two extra lines for our annotation assertions as below:
+Add two extra lines for the annotation assertions such that our previous subclass rule becomes as follow:
 ```
 Class: @A*
    SubClassOf: GroceryItem
    Annotations: rdfs:comment @C*,
                 foaf:depiction @D*(IRI)
 ```
-> **Observe**: By default, Cellfie treats annotation assertion values as a String. To change the type as an IRI, append the `IRI` directive after the cell reference notation (see the `foaf:depiction` example above)
 
-Inform the detail about the language in the annotation by appending the `xml:lang` directive.
+> **Note**: By default, Cellfie considers the annotation assertion value as a string. To change the type into an IRI, append the `IRI` directive after the cell reference notation (see the `foaf:depiction` example above)
+
+We could also add a detail about the language used in the annotation by appending the `xml:lang` directive like so:
 ```
 Class: @A*
    SubClassOf: GroceryItem
@@ -91,9 +93,9 @@ Class: @A*
 
 ## STEP 5 - Creating Some Value Restriction Axiom
 
-We are now switching to the **Food Ingredient** sheet. This sheet contains the recipe of each food stuff in our grocery catalog.
+Let's move to the **Food Ingredient** sheet. This sheet specifies the ingredient of each food stuff in our grocery catalog.
 
-Add a new rule and make sure you have the input parameters as below:
+Add a new rule and fill out the input parameters as below:
 * Sheet name: `Food Ingredient`
 * Start column: `A`
 * End column: `A`
@@ -105,11 +107,13 @@ Class: @A*
    SubClassOf: hasIngredient some @B*
 ```
 
+Select "Generate Axioms" and see the output preview.
+
 ## STEP 6 - Creating Class Assertion Axiom
 
-We are now switching again to **Nutritional Info** sheet to create some individuals for the `NutritionalInformation` class.
+Let's move to the last **Nutritional Info** sheet and create some class assertions for the `NutritionalInformation` class.
 
-Add a new rule and make sure you have the input parameters as below:
+Add a new rule and fill out the input parameters as below:
 * Sheet name: `Nutritional Info`
 * Start column: `A`
 * End column: `A`
@@ -120,15 +124,13 @@ Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
 ```
 
-> **Observe**: Every OWL entity requires a unique identifier. Your data model in the spreadsheet might leave you out of explicit cells for mapping the names. Cellfie provides two options to generate a unique identifier by using either the cell value or the cell address. The `mm:hashEncode` will generate the hash string of the cell value and the `mm:uuidEncode` will generate a UUID based on the complete cell address.
-
-Feel free to experiment with these two options by generating the axioms and previewing the results.
+> **Note**: Every OWL entity requires a unique identifier. Your data model in the spreadsheet might not give you the cells for creating the identifiers. Cellfie provides two options to generate a unique identifier by drawing it out either from the cell value or the cell address. The `mm:hashEncode` will generate the hash string of the cell value and the `mm:uuidEncode` will generate a UUID based on the full cell address.
 
 ## STEP 7 - Creating Property Assertion Axiom
 
-We now are going to add some property assertion axioms to the NutritionalInformation individuals.
+Next, we now are going to add some property assertions to our class assertion.
 
-Modify the previous rule by typing four extra lines for our property assertions as below:
+Add four extra lines for our property assertions such that our previous class assertion rule becomes as below:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
@@ -138,11 +140,13 @@ Individual: @A*(mm:hashEncode)
           hasSugar @I*
 ```
 
+Select "Generate Axioms" and see the output preview.
+
 ## STEP 8 - Assigning Datatypes
 
-Notice the string datatype in all the values of the property assertions. Remember, Cellfie treats assertion values as a String by default. You can change the datatype by explicitly specifying the type in the rule.
+Notice the string type in all property assertion values. Remember, Cellfie considers assertion values as a string by default. You can change the type by explicitly specifying the datatype in the rule.
 
-Cellfie supports 13 standard datatypes as follows:
+> **Note**: Cellfie supports 13 standard datatypes which are:
 * `xsd:string` (by default)
 * `xsd:boolean`
 * `xsd:double`
@@ -157,7 +161,7 @@ Cellfie supports 13 standard datatypes as follows:
 * `xsd:time`
 * `rdf:PlainLiteral` (automatically assumed if you use `xml:lang` directive)
 
-Modify the previous rule by assigning the proper datatype for our nutritional facts in the spreadsheet as below:
+Modify the previous property assertions by assigning the proper datatype for our nutritional facts as below:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
@@ -167,11 +171,13 @@ Individual: @A*(mm:hashEncode)
           hasSugar @I*(xsd:integer)
 ```
 
+Select "Generate Axioms" and see the output preview.
+
 ## STEP 9 - Using Functions
 
-It is possible to improve our numeric presentation by using the `mm:decimalFormat` function. This function allows you to create a custom pattern for the leading zero and thousands separator, e.g., "###,###.00"
+We can make a custom numeric presentation by using the `mm:decimalFormat` function.
 
-Modify the previous rule by adding a nice decimal format for the total fat and the saturated fat as below:
+For example, we can make a nice decimal format the total fat and the saturated fat using the function as follow:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
@@ -181,9 +187,9 @@ Individual: @A*(mm:hashEncode)
           hasSugar @I*(xsd:integer)
 ```
 
-Use the `mm:capturing` function to extract a particular text segment from a cell using a regular expression (regex).
+We can do also a text extraction using a regular expression (regex) through the `mm:capturing` function.
 
-Let's modify again our previous rule by capturing the amount of sodium without the measurement unit as below:
+Let's add the amount of sodium by capturing its value without the measurement unit from column F as follow:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
@@ -194,21 +200,23 @@ Individual: @A*(mm:hashEncode)
           hasSodium @F*(xsd:integer mm:capturing("([0-9]+)"))
 ```
 
+Select "Generate Axioms" and see the output preview.
+
 ## STEP 10 - Import Axioms to Ontology
 
-You can test your transformation rules by generating the axioms and looking the result preview. When you are happy with the results, you can now import these axioms to an ontology.
+The options to import axioms are available in the "Generate Axioms" window.
 
-> **Observe**: Starting from version 2.1.0, you have the option to pick which transformation rules for generating the axioms.
+> **Note**: Starting from version 2.1.0, you have the option to pick which transformation rules for generating the axioms.
 
 There are two options to import axioms to an ontology:
 * **Add to current ontology** - Cellfie will insert all the generated axioms to the currently active ontology
 * **Add to a new ontology** - Cellfie will create a new ontology and insert all the generated axioms. The new ontology will have an import axiom that will point to the original ontology.
 
-For this exercise, select the **Add to current ontology** button and see the new axioms in the Grocery ontology.
+Select the **Add to current ontology** button and see the new axioms in the Grocery ontology.
 
 ## Conclusion
 
-MappingMaster provides the flexibility to import spreadsheet data to OWL ontology constructs. For more information please refer to the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) to get the complete syntax and functions guide.
+MappingMaster provides the functionality to import bulk spreadsheet data to OWL ontology constructs. For more information please refer to the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) to get the complete syntax and functions guide.
 
 ## Help and Support
 
