@@ -1,26 +1,28 @@
-This tutorial will give you a quick introduction of Cellfie plugin. We are going to guide you step-by-step in developing a sample case ontology from an Excel workbook about grocery items.
+This tutorial will give you a quick introduction of Cellfie plugin. We are going to guide you step-by-step through the process of building an ontology from an Excel workbook about grocery items.
 
 In this short tutorial you will:
-* learn on how to work with plugin UI,
-* understand some basic MappingMaster syntax and directives to create the transformation rules,
-* generate the OWL axioms from the Excel cells and import them into an OWL ontology.
+* learn on how to work with the plugin UI,
+* understand some basic [MappingMaster](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) syntax and directives to create the transformation rules,
+* generate the OWL axioms from the Excel spreadsheet and import them into an OWL ontology.
 
 The estimated completion time: **30-45 minutes**.
 
 ## Setup and Installation
 
-Cellfie has become part of Protégé 5.0 distribution so you don't have to install it manually. However, you might need to upgrade its version occasionally from Protégé plugin auto-update, or by manually check at **File > Check for plugins...**.
+Cellfie is part of Protégé 5.0 distribution so no installation is required. However, you might need to upgrade its version through the Protégé plugin auto-update, or by checking it manually at **File > Check for plugins...**.
 
 There are three files to download:
 - [Grocery ontology](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) -- alternative URL: https://git.io/vPhdf,
 - [Excel workbook](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.xlsx) -- alternative URL: https://git.io/vPhdP
 - (optional) [Transformation rules](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.json) -- alternative URL: https://git.io/vPjcs
 
-The ontology contains a baseline for the grocery domain model, the Excel workbook contains our dataset and the transformation rules file contains all the rules used in this tutorial. Feel free to examine and browse those files before continuing.
+(You might need to use "Save Link As..." in your browser if the download doesn't happen immediately)
+
+The ontology file contains a baseline for the grocery items model, the Excel file contains our dataset and the rule file contains all the transformation rules used in this tutorial. Feel free to review those files before continuing.
 
 ## STEP 1 - Starting Cellfie
 
-Open the grocery ontology using Protégé and make sure it is the currently active ontology.
+Open the grocery ontology using Protégé and make sure it is currently the active ontology.
 
 Select **Tools > Create axioms from Excel workbook...** to open the Cellfie window. Load the Excel file in the prompted dialog and Cellfie will appear with the content of the Excel file.
 
