@@ -69,7 +69,23 @@ Select "Generate Axioms" and see the output preview.
 
 > **Exercise**: Repeat these same steps to create another subclass axiom that uses column B and the cells are subclasses of `FoodStuff`.
 
-## STEP 4 - Creating Annotation Assertion Axiom
+## STEP 4 - Creating Some Value Restriction Axiom
+
+In this step, we are going to create some value restriction axiom that will make all cells in column A subclasses of `containsFoodStuff` some _FoodStuff_, where the _FoodStuff_ are the values in column B.
+
+Add an extra rule in the SubClassOf axioms as below:
+```
+Class: @A*
+   SubClassOf: GroceryItem, containsFoodStuff some @B*
+   Annotations: rdfs:comment @C*(xml:lang="en"),
+                foaf:depiction @D*(IRI)
+```
+
+Select "Generate Axioms" and see the output preview.
+
+> **Exercise**: Go to the "Recipe" sheet and create two SubClassOf axiom rules. Hint: the rule contains `FoodStuff` and `hasIngredient`.
+
+## STEP 5 - Creating Annotation Assertion Axiom
 
 In this step, we are going to add two annotations in each of our class declaration axiom, i.e., `rdfs:comment` and `foaf:depiction`.
 
@@ -90,22 +106,6 @@ Class: @A*
    Annotations: rdfs:comment @C*(xml:lang="en"),
                 foaf:depiction @D*(IRI)
 ```
-
-## STEP 5 - Creating Some Value Restriction Axiom
-
-In this step, we are going to create some value restriction axiom that will make all cells in column A subclasses of `containsFoodStuff` some _FoodStuff_, where the _FoodStuff_ are the values in column B.
-
-Add an extra rule in the SubClassOf axioms as below:
-```
-Class: @A*
-   SubClassOf: GroceryItem, containsFoodStuff some @B*
-   Annotations: rdfs:comment @C*(xml:lang="en"),
-                foaf:depiction @D*(IRI)
-```
-
-Select "Generate Axioms" and see the output preview.
-
-> **Exercise**: Go to the "Recipe" sheet and create two SubClassOf axiom rules. Hint: the rule contains `FoodStuff` and `hasIngredient`.
 
 ## STEP 6 - Creating Class Assertion Axiom
 
