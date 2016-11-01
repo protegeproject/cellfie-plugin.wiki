@@ -49,7 +49,7 @@ Next, type the expression below inside the "Rule" field and select **OK** to sav
 ```
 Class: @A*
 ```
-> **Note**: The `@A*` is called the cell reference notation. The notation is composed of 3 elements: `@` + `column-name` + `row-number`. The asterisks `*` at the `row-number` position means any index number between the "Start row" and "End row" parameters. In this example, `@A*` will refer to cells A2, A3, ..., A13, A14.
+> **Note**: The `@A*` is called the cell reference notation. The notation is composed of 3 elements: `@` + `column-name` + `row-number`. Use the wildcard asterisk `*` to mean "Select All". In the expression above, the asterisk at the `row-number` position will select all rows within a range between the "Start row" and the "End row" parameters, thus, `@A*` will refer to cells A2, A3, ..., A13, A14.
 
 Select "Generate Axioms" and a preview window will appear with a list of generated axioms. Close the preview window by selecting the "Cancel" button.
 
