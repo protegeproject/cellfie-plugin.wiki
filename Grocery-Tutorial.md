@@ -32,7 +32,7 @@ Working with Cellfie is about creating the _Transformation Rules_ that define th
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-In this step, we are going to create a simple class declaration axiom from the "Grocery Items" sheet that will make each cell in column A an OWL class.
+In this step, we are going to create a simple class declaration axiom rule from the "Grocery Items" sheet that will make each cell in column A an OWL class.
 
 To create a new transformation rule, select the **Add** button and fill out all the parameters as below:
 * Sheet name: `Grocery Item`
