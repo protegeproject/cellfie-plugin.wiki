@@ -32,7 +32,7 @@ Working with Cellfie is about creating the _Transformation Rules_ that define th
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-We are going to create a simple class declaration axiom from the **Grocery Items** sheet that will make each cell in column A an OWL class.
+In this step, we are going to create a simple class declaration axiom from the **Grocery Items** sheet that will make each cell in column A an OWL class.
 
 To create a new transformation rule, select the **Add** button and fill out all the parameters as below:
 * Sheet name: `Grocery Item`
@@ -55,7 +55,7 @@ Select "Generate Axioms" and a preview window will appear with a list of generat
 
 ## STEP 3 - Creating Sub-Class Axiom
 
-Next, we are going to create subclass axioms that will make all cells in column A subclasses of 'GroceryItem`.
+In this step, we are going to create subclass axioms that will make all cells in column A subclasses of 'GroceryItem`.
 
 Select our previous transformation rule and click the "Edit" button. Modify the rule expression as below and select **OK** to save it.
 ```
@@ -71,7 +71,7 @@ Select "Generate Axioms" and see the output preview.
 
 ## STEP 4 - Creating Annotation Assertion Axiom
 
-We are going to add two annotations in each of our class declaration axiom, i.e., `rdfs:comment` and `foaf:depiction`.
+In this step, we are going to add two annotations in each of our class declaration axiom, i.e., `rdfs:comment` and `foaf:depiction`.
 
 Add two extra lines for the annotation assertions such that our previous subclass rule becomes as follow:
 ```
@@ -93,25 +93,23 @@ Class: @A*
 
 ## STEP 5 - Creating Some Value Restriction Axiom
 
-Let's move to the **Food Ingredient** sheet. This sheet specifies the ingredient of each food stuff in our grocery catalog.
+In this step, we are going to create some value restriction axiom that will make all cells in column A subclasses of `containsFoodStuff` some __FoodStuff__, where the __FoodStuff__ are the values in column B.
 
-Add a new rule and fill out the input parameters as below:
-* Sheet name: `Food Ingredient`
-* Start column: `A`
-* End column: `A`
-* Start row: `2`
-* End row: `+` 
-* Rule:
+Add an extra rule in the SubClassOf axioms as below:
 ```
 Class: @A*
-   SubClassOf: hasIngredient some @B*
+   SubClassOf: GroceryItem, containsFoodStuff @B*
+   Annotations: rdfs:comment @C*(xml:lang="en"),
+                foaf:depiction @D*(IRI)
 ```
 
 Select "Generate Axioms" and see the output preview.
 
+> **Exercise**: Go to the "Recipe" and create two SubClassOf rule axioms. Hint: the rule contains `FoodStuff` and `hasIngredient`.
+
 ## STEP 6 - Creating Class Assertion Axiom
 
-Let's move to the last **Nutritional Info** sheet and create some class assertions for the `NutritionalInformation` class.
+In this step, we are going to create some class assertions for the `NutritionalInformation` class from the "Nutritional Info" sheet.
 
 Add a new rule and fill out the input parameters as below:
 * Sheet name: `Nutritional Info`
@@ -175,9 +173,9 @@ Select "Generate Axioms" and see the output preview.
 
 ## STEP 9 - Using Functions
 
-We can make a custom numeric presentation by using the `mm:decimalFormat` function.
+In this step, we are going to use some of the built-in functions that are useful for doing a bit of string manipulation of the cell values.
 
-For example, we can make a nice decimal format the total fat and the saturated fat using the function as follow:
+We are going to create a custom numeric presentation by using the `mm:decimalFormat` function. Let's have a nice decimal format for the total fat and the saturated fat using that function as follow:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
@@ -187,9 +185,7 @@ Individual: @A*(mm:hashEncode)
           hasSugar @I*(xsd:integer)
 ```
 
-We can do also a text extraction using a regular expression (regex) through the `mm:capturing` function.
-
-Let's add the amount of sodium by capturing its value without the measurement unit from column F as follow:
+Next, we can do also a text extraction using a regular expression (regex) through the `mm:capturing` function. Let's add the amount of sodium by capturing its value without the measurement unit from column F as follow:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
