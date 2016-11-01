@@ -98,7 +98,7 @@ In this step, we are going to create some value restriction axiom that will make
 Add an extra rule in the SubClassOf axioms as below:
 ```
 Class: @A*
-   SubClassOf: GroceryItem, containsFoodStuff @B*
+   SubClassOf: GroceryItem, containsFoodStuff some @B*
    Annotations: rdfs:comment @C*(xml:lang="en"),
                 foaf:depiction @D*(IRI)
 ```
