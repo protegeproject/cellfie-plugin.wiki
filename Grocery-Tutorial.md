@@ -43,7 +43,7 @@ To create a new transformation rule, select the **Add** button and fill out all 
 
 The parameters above tells a cell range selection from A2 to A14 in the "Grocery Item" sheet. Notice the wildcard character '+' at the "End row" parameter. This wildcard will tell Cellfie to use the last row index in the spreadsheet. It works similarly for the "End column" parameter, i.e., to use the last column index in the spreadsheet.
 
-> **Note**: Starting from version 2.1.0, you can use the interactive mode to fill out the input parameters by creating the cell range selection in the Workbook view.
+> **Note**: Starting from version 2.1.0, you can use the interactive mode to fill out the input parameters by creating a cell range selection in the Workbook view.
 
 Next, type the expression below inside the "Rule" field and select **OK** to save it.
 ```
