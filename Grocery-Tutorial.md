@@ -105,7 +105,7 @@ Class: @A*
 
 Select "Generate Axioms" and see the output preview.
 
-> **Exercise**: Go to the "Recipe" and create two SubClassOf rule axioms. Hint: the rule contains `FoodStuff` and `hasIngredient`.
+> **Exercise**: Go to the "Recipe" sheet and create two SubClassOf rule axioms. Hint: the rule contains `FoodStuff` and `hasIngredient`.
 
 ## STEP 6 - Creating Class Assertion Axiom
 
