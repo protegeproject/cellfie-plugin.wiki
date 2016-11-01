@@ -93,7 +93,7 @@ Class: @A*
 
 ## STEP 5 - Creating Some Value Restriction Axiom
 
-In this step, we are going to create some value restriction axiom that will make all cells in column A subclasses of `containsFoodStuff` some __FoodStuff__, where the __FoodStuff__ are the values in column B.
+In this step, we are going to create some value restriction axiom that will make all cells in column A subclasses of `containsFoodStuff` some _FoodStuff_, where the _FoodStuff_ are the values in column B.
 
 Add an extra rule in the SubClassOf axioms as below:
 ```
