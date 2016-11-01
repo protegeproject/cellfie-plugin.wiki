@@ -28,7 +28,7 @@ Select **Tools > Create axioms from Excel workbook...** to open the Cellfie wind
 
 <img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/cellfie-2.1.0-ui.png" width="800">
 
-Working with Cellfie is about creating the _Transformation Rules_ that define the mapping between the cell values and the OWL axiom structure. The following steps will show you how to create these rules for different types of OWL axiom. 
+Working with Cellfie is about creating the _Transformation Rules_ that define the mapping between the cell values and the OWL axiom structure. The rule is written in [Manchester Syntax](https://www.w3.org/TR/owl2-manchester-syntax/) used commonly in Protégé. The following steps will show you how to create these rules for different types of OWL axiom. 
 
 ## STEP 2 - Creating Class Declaration Axiom
 
