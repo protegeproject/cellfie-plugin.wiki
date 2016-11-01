@@ -55,7 +55,7 @@ Select "Generate Axioms" and a preview window will appear with a list of generat
 
 ## STEP 3 - Creating Sub-Class Axiom
 
-In this step, we are going to create subclass axioms that will make all cells in column A subclasses of 'GroceryItem`.
+In this step, we are going to create subclass axioms that will make all cells in column A subclasses of `GroceryItem`.
 
 Select our previous transformation rule and click the "Edit" button. Modify the rule expression as below and select **OK** to save it.
 ```
