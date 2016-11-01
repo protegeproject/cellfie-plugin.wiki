@@ -77,8 +77,6 @@ Add an extra rule in the SubClassOf axioms as below:
 ```
 Class: @A*
    SubClassOf: GroceryItem, containsFoodStuff some @B*
-   Annotations: rdfs:comment @C*(xml:lang="en"),
-                foaf:depiction @D*(IRI)
 ```
 
 Select "Generate Axioms" and see the output preview.
@@ -92,7 +90,7 @@ In this step, we are going to add two annotations in each of our class declarati
 Add two extra lines for the annotation assertions such that our previous subclass rule becomes as follow:
 ```
 Class: @A*
-   SubClassOf: GroceryItem
+   SubClassOf: GroceryItem, containsFoodStuff some @B*
    Annotations: rdfs:comment @C*,
                 foaf:depiction @D*(IRI)
 ```
@@ -102,7 +100,7 @@ Class: @A*
 We could also add a detail about the language used in the annotation by appending the `xml:lang` directive like so:
 ```
 Class: @A*
-   SubClassOf: GroceryItem
+   SubClassOf: GroceryItem, containsFoodStuff some @B*
    Annotations: rdfs:comment @C*(xml:lang="en"),
                 foaf:depiction @D*(IRI)
 ```
