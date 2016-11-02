@@ -212,7 +212,7 @@ Select the **Add to current ontology** button and see the new axioms in the Groc
 
 MappingMaster provides the functionality to import bulk spreadsheet data to OWL ontology constructs. For more information please refer to the [MappingMaster wiki](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) to get the complete syntax and functions guide.
 
-## Bonus: Import Class Hierarchy
+## Bonus: Importing Class Hierarchy
 
 If you have a spreadsheet that encodes a class hierarchy, you can do a bulk data import using Cellfie. Download and run this example by yourself: [ingredient.xlsx](https://github.com/protegeproject/github-wiki-resources/raw/master/cellfie/Working-Samples/ingredients.xlsx) and [ingredient.json](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/ingredients.json). 
 
