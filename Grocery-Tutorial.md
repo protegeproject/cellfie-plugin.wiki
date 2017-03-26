@@ -81,7 +81,7 @@ Class: @A*
 
 Select "Generate Axioms" and see the output preview.
 
-> **Exercise**: Go to the "Recipe" sheet and create two SubClassOf axiom rules. Hint: the rule contains `FoodStuff` and `hasIngredient`.
+> **Exercise**: Go to the "Food Ingredient" sheet and create two SubClassOf axiom rules. Hint: the rules should generate subclass-of axioms about something is a `FoodStuff` and `hasIngredient`.
 
 ## STEP 5 - Creating Annotation Assertion Axiom
 
