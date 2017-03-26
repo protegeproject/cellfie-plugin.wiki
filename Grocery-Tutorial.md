@@ -13,8 +13,8 @@ Cellfie is part of Protégé 5.0 distribution so no installation is required. Ho
 
 There are three files to download:
 - [Grocery ontology](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) -- alternative URL: https://git.io/vPhdf,
-- [Excel workbook](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.xlsx) -- alternative URL: https://git.io/vPhdP
-- (optional) [Transformation rules](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.json) -- alternative URL: https://git.io/vPjcs
+- [Excel workbook](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-item.xlsx) -- alternative URL: https://git.io/vSLqS
+- (optional) [Transformation rules](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-item.json) -- alternative URL: https://git.io/vSLq7
 
 (You might need to use "Save Link As..." in your browser if the download doesn't happen immediately)
 
@@ -214,7 +214,7 @@ MappingMaster provides the functionality to import bulk spreadsheet data to OWL 
 
 ## Bonus: Importing Class Hierarchy
 
-If you have a spreadsheet that encodes a class hierarchy, you can do a bulk data import using Cellfie. Download and run this example by yourself: [ingredient.xlsx](https://github.com/protegeproject/github-wiki-resources/raw/master/cellfie/Working-Samples/ingredients.xlsx) and [ingredient.json](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/ingredients.json). 
+If you have a spreadsheet that encodes a class hierarchy, you can perform a bulk data import using Cellfie. Download and run [this example](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/food-stuff.zip) where you will import a class hierarchy for FoodStuff. 
 
 ## Help and Support
 
