@@ -120,7 +120,7 @@ Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
 ```
 
-> **Note**: Every OWL entity requires a unique identifier. Your data model in the spreadsheet might not give you the cells for creating the identifiers. Cellfie provides two options to generate a unique identifier by drawing it out either from the cell value or the cell address. The `mm:hashEncode` will generate the hash string of the cell value and the `mm:uuidEncode` will generate a UUID based on the full cell address.
+> **Note**: Every OWL entity requires a unique identifier. Your data model in the spreadsheet might not give you the cells for creating the identifiers. Cellfie provides two options to generate a unique identifier by drawing it out either from the cell value or the cell address. The `mm:hashEncode` will generate the hash string based on the cell value and the `mm:uuidEncode` will generate a unique identifier based on the cell location in the spreadsheet.
 
 ## STEP 7 - Creating Property Assertion Axiom
 
