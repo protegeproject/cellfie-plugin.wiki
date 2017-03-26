@@ -214,7 +214,7 @@ MappingMaster provides the functionality to import bulk spreadsheet data to OWL 
 
 ## Bonus: Importing Class Hierarchy
 
-If you have a spreadsheet that encodes a class hierarchy, you can perform a bulk data import using Cellfie. Download and run [this example](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/food-stuff.zip) where you will import a class hierarchy for FoodStuff. 
+If you have a spreadsheet that encodes a class hierarchy, you can perform a bulk data import using Cellfie. Download and run [this example](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/food-stuff.zip) where you will import a class hierarchy for the `FoodStuff` concept. 
 
 ## Help and Support
 
