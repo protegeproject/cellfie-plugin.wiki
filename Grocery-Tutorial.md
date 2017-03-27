@@ -32,7 +32,7 @@ Working with Cellfie is about creating the _Transformation Rules_ that define th
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-In this step, we are going to create a simple class declaration axiom rule from the "Grocery Items" sheet that will make each cell in column A an OWL class.
+In this step, we are going to create a simple class declaration axiom rule from the "Grocery Items" sheet that will generate an OWL class for each cell in column A.
 
 To create a new transformation rule, select the **Add** button and fill out all the parameters as below:
 * Sheet name: `Grocery Item`
@@ -67,8 +67,6 @@ Class: @A*
 
 Select "Generate Axioms" and see the output preview.
 
-> **Exercise**: Repeat these same steps to create another subclass axiom that uses column B and the cells are subclasses of `FoodStuff`.
-
 ## STEP 4 - Creating Some Value Restriction Axiom
 
 In this step, we are going to create some value restriction axiom that will make all cells in column A subclasses of `containsFoodStuff` some _FoodStuff_, where the _FoodStuff_ are the values in column B.
@@ -81,11 +79,13 @@ Class: @A*
 
 Select "Generate Axioms" and see the output preview.
 
-> **Exercise**: Go to the "Food Ingredient" sheet and create two SubClassOf axiom rules. Hint: the rules should generate subclass-of axioms about something is a `FoodStuff` and `hasIngredient`.
+> **Exercise 1**: Go to the "Food Ingredient" sheet and create one SubClassOf rule. Hint: the rule should use the SomeValuesFrom restriction of `hasIngredient` property.
+
+> **Exercise 2**: Go to the "Food Stuff Organization" sheet and create another SubClassOf rule. Hint: the rule should reflect the concept hierarchy between the columns.
 
 ## STEP 5 - Creating Annotation Assertion Axiom
 
-In this step, we are going to add two annotations in each of our class declaration axiom, i.e., `rdfs:comment` and `foaf:depiction`.
+In this step, we are going to add two annotations in each of our class declaration axioms, i.e., `rdfs:comment` and `foaf:depiction`.
 
 Add two extra lines for the annotation assertions such that our previous subclass rule becomes as follow:
 ```
