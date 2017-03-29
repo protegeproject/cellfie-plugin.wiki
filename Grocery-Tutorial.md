@@ -69,7 +69,7 @@ Select "Generate Axioms" and see the output preview.
 
 ## STEP 4 - Creating Some Value Restriction Axiom
 
-In this step, we are going to create some value restriction axiom that will make all cells in column A subclasses of `containsFoodStuff` some _FoodStuff_, where the _FoodStuff_ are the values in column B.
+In this step, we are going to create some value restriction axioms that will make all cells in column A subclasses of `containsFoodStuff` some _FoodStuff_, where the _FoodStuff_ are the values in column B.
 
 Add an extra rule in the SubClassOf axioms as below:
 ```
@@ -126,12 +126,11 @@ Individual: @A*(mm:hashEncode)
 
 Next, we now are going to add some property assertions to our class assertion.
 
-Add four extra lines for our property assertions such that our previous class assertion rule becomes as below:
+Add three extra lines for our property assertions such that our previous class assertion rule becomes as below:
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
-   Facts: productName @A*,
-          hasTotalFat @B*,
+   Facts: hasTotalFat @B*,
           hasSaturatedFat @C*,
           hasSugar @I*
 ```
@@ -161,8 +160,7 @@ Modify the previous property assertions by assigning the proper datatype for our
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
-   Facts: productName @A*,
-          hasTotalFat @B*(xsd:decimal),
+   Facts: hasTotalFat @B*(xsd:decimal),
           hasSaturatedFat @C*(xsd:decimal),
           hasSugar @I*(xsd:integer)
 ```
@@ -177,8 +175,7 @@ We are going to create a custom numeric presentation by using the `mm:decimalFor
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
-   Facts: productName @A*,
-          hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
+   Facts: hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSugar @I*(xsd:integer)
 ```
@@ -187,8 +184,7 @@ Next, we can do also a text extraction using a regular expression (regex) throug
 ```
 Individual: @A*(mm:hashEncode)
    Types: NutritionalInformation
-   Facts: productName @A*,
-          hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
+   Facts: hasTotalFat @B*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSaturatedFat @C*(xsd:decimal mm:decimalFormat("##0.00")),
           hasSugar @I*(xsd:integer),
           hasSodium @F*(xsd:integer mm:capturing("([0-9]+)"))
@@ -196,7 +192,28 @@ Individual: @A*(mm:hashEncode)
 
 Select "Generate Axioms" and see the output preview.
 
-## STEP 10 - Import Axioms to Ontology
+> **Exercise 3**: Add a label annotation using the `rdfs:label` property with the value appeared as "Nutritional Information for x" where x is coming from each cell in column A. Hint: use the function `mm:prepend` to print the sub-text "Nutritional Information for " before the cell value.
+
+## STEP 10 - Creating Individual Value Restriction Axiom
+
+In this step, we are going to create individual value restriction axioms from the "Nutritional Info" sheet.
+
+Add a new rule and fill out the input parameters as below:
+* Sheet name: `Nutritional Info`
+* Start column: `A`
+* End column: `A`
+* Start row: `2`
+* End row: `+` 
+```
+Class: @A* 
+   SubClassOf: hasNutritionalInfo value @A*(mm:hashEncode)
+```
+
+Notice that we are using the same hash encoding to generate an identifier that will be identical to the previous individuals so that we are referring to the right individual as the value restriction.
+
+Select "Generate Axioms" and see the output preview.
+
+## STEP 11 - Import Axioms to Ontology
 
 The options to import axioms are available in the "Generate Axioms" window.
 
