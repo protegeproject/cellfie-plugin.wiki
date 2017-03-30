@@ -1,4 +1,4 @@
-This tutorial will give you a quick introduction of Cellfie plugin. We are going to guide you step-by-step through the process of building an ontology from Excel spreadsheets. We are going to spend the time to complete our model about grocery items.
+This tutorial will give you a quick introduction of Cellfie plugin. We are going to guide you step-by-step through the process of building an ontology from Excel spreadsheets. We are going to spend the time to complete our ontology model about grocery items.
 
 In this short tutorial you will learn:
 * how to work with the plugin UI,
