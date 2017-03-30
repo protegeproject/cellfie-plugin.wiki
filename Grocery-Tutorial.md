@@ -1,77 +1,81 @@
-This tutorial will give you a quick introduction of Cellfie plugin. We are going to guide you step-by-step through the process of building an ontology from an Excel workbook about grocery items.
+This tutorial will give you a quick introduction of Cellfie plugin. We are going to guide you step-by-step through the process of building an ontology from Excel spreadsheets. We are going to spend the time to complete our model about grocery items.
 
-In this short tutorial you will:
-* learn on how to work with the plugin UI,
-* understand some basic [MappingMaster](https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL) syntax and directives to create the transformation rules,
-* generate the OWL axioms from the Excel spreadsheet and import them into an OWL ontology.
+In this short tutorial you will learn:
+* how to work with the plugin UI,
+* some basic mapping syntax to create the rules that will translate tabular data into OWL axioms,
+* how to import the generated OWL axioms into your OWL ontology.
+
+A good knowledge about [OWL 2 language](https://www.w3.org/TR/owl2-primer/) is necessary to get the meaning of the OWL axioms mentioned in this tutorial.
 
 The estimated completion time: **30-45 minutes**.
 
 ## Setup and Installation
 
-Cellfie is part of Protégé 5.0 distribution so no installation is required. However, you might need to upgrade its version through the Protégé plugin auto-update, or by checking it manually at **File > Check for plugins...**.
+The Cellfie plugin is part of Protégé 5.x distribution so you don't need to do any installation. However, you might need to upgrade the version occasionally by checking it manually at **File > Check for plugins...**.
 
-There are three files to download:
+For the tutorial, you will need these files to download:
 - [Grocery ontology](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/posc-groceries.owl) -- alternative URL: https://git.io/vPhdf,
 - [Excel workbook](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-item.xlsx) -- alternative URL: https://git.io/vSLqS
 - (optional) [Transformation rules](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-item.json) -- alternative URL: https://git.io/vSLq7
 
-(You might need to use "Save Link As..." in your browser if the download doesn't happen immediately)
-
-The ontology file contains a baseline for the grocery items model, the Excel file contains our dataset and the rule file contains all the transformation rules used in this tutorial. Feel free to review those files before continuing.
+(Use "Save Link As..." from the right mouse click if the download didn't happen immediately)
 
 ## STEP 1 - Starting Cellfie
 
-Open the grocery ontology using Protégé and make sure it is currently the active ontology.
+Open the grocery ontology using Protégé by double-clicking the OWL file.
 
-Select **Tools > Create axioms from Excel workbook...** to open the Cellfie window. Load the Excel file in the prompted dialog and Cellfie will appear with the content of the Excel file.
+Go to the menu bar and select **Tools > Create axioms from Excel workbook...** to start the Cellfie plugin. Select the Excel file to load and Cellfie will appear with the content of the Excel file.
 
 <img src="https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/cellfie-2.1.0-ui.png" width="800">
 
-Working with Cellfie is about creating the _Transformation Rules_ that define the mapping between the cell values and the OWL axiom structure. The rule is written in [Manchester Syntax](https://www.w3.org/TR/owl2-manchester-syntax/) used commonly in Protégé. The following steps will show you how to create these rules for different types of OWL axiom. 
+Working with Cellfie is about creating the _Transformation Rules_ that define the mapping between the tabular data and the OWL axiom structure. The rule is written in [Manchester Syntax](https://www.w3.org/TR/owl2-manchester-syntax/) that is very user-friendly for writing OWL axioms in a plain text.
+
+The following steps will show you how to create these rules for different OWL axiom types.
 
 ## STEP 2 - Creating Class Declaration Axiom
 
-In this step, we are going to create a simple class declaration axiom rule from the "Grocery Items" sheet that will generate an OWL class for each cell in column A.
+In this step, we are going to create a simple rule for the class declaration axiom. We are going to use the "Grocery Items" sheet from the example Excel workbook.
 
-To create a new transformation rule, select the **Add** button and fill out all the parameters as below:
+In the Cellfie window on your screen, find and click the **Add** button and fill out the create form as below:
 * Sheet name: `Grocery Item`
 * Start column: `A`
 * End column: `A`
 * Start row: `2`
 * End row: `+`
 
-The parameters above tells a cell range selection from A2 to A14 in the "Grocery Item" sheet. Notice the wildcard character '+' at the "End row" parameter. This wildcard will tell Cellfie to use the last row index in the spreadsheet. It works similarly for the "End column" parameter, i.e., to use the last column index in the spreadsheet.
+The input values above specify a cell range selection from A2 to A14 in the "Grocery Item" sheet. Notice the character '+' at the "End row" field. This "wildcard" character will instruct Cellfie to replace the character with the last row index in the spreadsheet. It will work similarly if you put this wildcard into the "End column" field, such that, Cellfie will look the last column label instead.
 
-> **Note**: Starting from version 2.1.0, you can use the interactive mode to fill out the input parameters by creating a cell range selection in the Workbook view.
+> **Note**: Starting from Cellfie version 2.1.0, you can click-and-drag inside the Workbook view to fill out the cell range selection automatically.
 
 Next, type the expression below inside the "Rule" field and select **OK** to save it.
 ```
 Class: @A*
 ```
-> **Note**: The `@A*` is called the cell reference notation. The notation is composed of 3 elements: `@` + `column-name` + `row-number`. Use the wildcard asterisk `*` to mean "Select All". In the expression above, the asterisk at the `row-number` position will select all rows within a range between the "Start row" and the "End row" parameters, thus, `@A*` will refer to cells A2, A3, ..., A13, A14.
+> **Note**: The `@A*` is called the _cell reference notation_. The notation is composed of 3 elements: `@`, `column-name`, `row-number`. Use the asterisk `*` to specify the "go-through-all" meaning. For example, in the expression above, the asterisk will go through all the rows within the specified cell range selection, such that, Cellfie will look for values at cell: A2, A3, ..., A13, A14.
 
-Select "Generate Axioms" and a preview window will appear with a list of generated axioms. Close the preview window by selecting the "Cancel" button.
+Click the "Generate Axioms" button at the bottom and a preview window will appear with a list of generated axioms. Those class axioms are the result of executing our initial rule.
+
+For now, close the preview window by selecting the "Cancel" button.
 
 ## STEP 3 - Creating Sub-Class Axiom
 
-In this step, we are going to create subclass axioms that will make all cells in column A subclasses of `GroceryItem`.
+In this step, we are going to create a rule for the subclassof axioms. We are going to append this rule into our previous rule.
 
-Select our previous transformation rule and click the "Edit" button. Modify the rule expression as below and select **OK** to save it.
+Do a double-click on our previous rule and go to the "Rule" field. Modify the string to apprear as follows:
 ```
 Class: @A*
    SubClassOf: GroceryItem
 ```
 
-> **Note**: When an entity name is explicitly mentioned in the transformation rule, Cellfie requires the entity to be present in the ontology. In the example above, the class `GroceryItem` is already part of the Grocery ontology.
+> **Note**: When an entity name is explicitly mentioned in the rule, Cellfie will require the name to be present in the ontology, or otherwise it will complain: entity not found. In the example above, the class `GroceryItem` must already be typed int the ontology.
 
-Select "Generate Axioms" and see the output preview.
+Select "Generate Axioms" to see the output preview. And again, for now, select "Cancel" to close the window.
 
 ## STEP 4 - Creating Some Value Restriction Axiom
 
-In this step, we are going to create some value restriction axioms that will make all cells in column A subclasses of `containsFoodStuff` some _FoodStuff_, where the _FoodStuff_ are the values in column B.
+In this step, we are going to create a rule for the some-value restriction axioms. We are going to append again this rule into our previous rule.
 
-Add an extra rule in the SubClassOf axioms as below:
+Do a double-click on our previous rule and go to the "Rule" field. Modify the string to appear as follows:
 ```
 Class: @A*
    SubClassOf: GroceryItem, containsFoodStuff some @B*
