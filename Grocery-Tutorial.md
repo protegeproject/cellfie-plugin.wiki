@@ -234,7 +234,7 @@ Select "Generate Axioms" and see the output preview. Notice the same identifier 
 Finally, we are done making the transformation rules and ready to produce the results as an ontology. We call the action of producing the ontology as the "import generated axioms" action.
 
 There are two options to import axioms to an ontology:
-* **Add to current ontology**, that is, Cellfie will insert all the generated axioms to the currently active ontology
+* **Add to current ontology**, that is, Cellfie will insert all the generated axioms to the currently active ontology in Protégé.
 * **Add to a new ontology**, that is, Cellfie will create a new ontology and insert all the generated axioms. The new ontology will have an import axiom that will point to the original ontology.
 
 These options to import axioms are available in the "Generate Axioms" window. So click the "Generate Axioms" button and click the **Add to current ontology** button.
