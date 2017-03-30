@@ -18,7 +18,7 @@ For the tutorial, you will need these files to download:
 - [Excel workbook](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-item.xlsx) -- alternative URL: https://git.io/vSLqS
 - (optional: key answers) [Transformation rules](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/Working-Samples/grocery-item.json) -- alternative URL: https://git.io/vSLq7
 
-(Use "Save Link As..." from the right mouse click if the download didn't happen immediately)
+(Use "Save Link As..." from the right mouse click if the download didn't occur immediately)
 
 ## STEP 1 - Starting Cellfie
 
