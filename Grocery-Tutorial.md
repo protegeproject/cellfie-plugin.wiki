@@ -59,7 +59,7 @@ For now, close the preview window by selecting the "Cancel" button.
 
 ## STEP 3 - Creating Sub-Class Axiom
 
-In this step, we are going to append a rule for the subclassof axioms. We are going to append this rule into our previous rule.
+In this step, we are going to create a rule for the subclassof axioms. We are going to append this rule into our previous rule.
 
 Do a double-click on our previous rule and go to the "Rule" field. Modify the string to apprear as follows:
 ```
@@ -73,7 +73,7 @@ Select "Generate Axioms" to see the output preview. And again, for now, select "
 
 ## STEP 4 - Creating Some Value Restriction Axiom
 
-In this step, we are going to append a rule for the some-value restriction axioms. We are going to append again this rule into our previous rule.
+In this step, we are going to create a rule for the some-value restriction axioms. We are going to append again this rule into our previous rule.
 
 Do a double-click on our previous rule and go to the "Rule" field. Modify the string to appear as follows:
 ```
