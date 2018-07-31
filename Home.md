@@ -1,6 +1,6 @@
 ![](http://i.imgur.com/asXSPYk.png)
 
-Welcome to the cellfie-plugin wiki!
+Welcome to the Cellfie Plugin wiki!
 
 1. [[Installation Guide|Installation-Guide]]
 2. [[User's Guide|User's-Guide]]
