@@ -1,14 +1,14 @@
 ## Opening Cellfie
 
-To start working with Cellfie, first load your working ontology in Protégé and find the plugin in menu selection **Tools > Create axioms from Excel workbook...**
+To start working with Cellfie, first, load your working ontology in Protégé and find the plugin in menu selection **Tools > Create axioms from Excel workbook...**
 
 ![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/README/cellfie-menu-item.png)
 
-An **Open File** window dialog will appear that request the Excel file input. After you select the file, the Cellfie window will appear showing the Excel worksheet table.
+An **Open File** window dialog will appear that requests the Excel file input. After you select the file, the Cellfie window will appear showing the Excel worksheet table.
 
 ![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/cellfie/README/cellfie-main-window.png)
 
-The main window consist of five major components such as:
+The main window consists of five major components such as:
 
 1. **The sheet tab**: Provides you the same navigation in Excel for browsing your worksheet tables.
 2. **The worksheet view**: Shows you the row and column grids where you can view the data.
