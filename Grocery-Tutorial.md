@@ -22,7 +22,7 @@ For the tutorial, you will need to download these files:
 
 ## STEP 1 - Starting Cellfie
 
-Open the grocery ontology using Protégé by double-clicking the OWL file.
+Open the grocery ontology using Protégé by double-clicking the OWL file. If you already opened Protégé then load the grocery ontology using the "File > Open..." menu.
 
 Go to the menu bar and select **Tools > Create axioms from Excel workbook...** to start the Cellfie plugin. Select the Excel file to load and Cellfie will appear with the content of the Excel file.
 
@@ -67,7 +67,7 @@ Class: @A*
    SubClassOf: GroceryItem
 ```
 
-> **Explanation**: When an entity name is explicitly mentioned in the rule, Cellfie will require the name to be present in the ontology, or otherwise it will complain: entity not found. In the example above, the class `GroceryItem` must already be typed int the ontology.
+> **Explanation**: When an entity name is explicitly mentioned in the rule, Cellfie will require the name to be present in the ontology, or otherwise it will complain: entity not found. In the example above, the class `GroceryItem` must already be typed in the ontology.
 
 Select "Generate Axioms" to see the output preview. And again, for now, select "Cancel" to close the window.
 
