@@ -1,0 +1,1 @@
+ss,Apache,JBoss,jmx-console,AS,CAPEC-,CAPEC-17,CAPEC-69,CAPEC-58R,HTTP,http://victimsite/updateOrder
